@@ -32,8 +32,8 @@ export function setupScrollStories() {
   function render() {
     frame = 0
     const height = document.documentElement.clientHeight
-    const updates = [...active].map(([element, previousY]) => {
-      const top = element.getBoundingClientRect().top - (element.matches(':focus-within') ? 0 : previousY)
+    const updates = [...active].filter(([element]) => !element.matches(':focus-within')).map(([element, previousY]) => {
+      const top = element.getBoundingClientRect().top - previousY
       const progress = Math.max(0, Math.min(1, (height - top) / (height * 0.65)))
       const eased = progress * progress * (3 - 2 * progress)
       return { element, y: (1 - eased) * 28, opacity: 0.7 + eased * 0.3 }
@@ -56,6 +56,7 @@ export function setupScrollStories() {
     observer = undefined
     window.removeEventListener('scroll', schedule)
     window.removeEventListener('resize', schedule)
+    document.removeEventListener('focusout', schedule)
     if (frame) cancelAnimationFrame(frame)
     frame = 0
     elements.forEach(reset)
@@ -79,6 +80,7 @@ export function setupScrollStories() {
     elements.forEach(element => observer.observe(element))
     window.addEventListener('scroll', schedule, { passive: true })
     window.addEventListener('resize', schedule)
+    document.addEventListener('focusout', schedule)
   }
 
   motion.addEventListener('change', configure)

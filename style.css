@@ -584,13 +584,18 @@ a, button, video { scroll-margin-block: calc(var(--header-height) + 8px) 12px; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .scroll-story-active:not(:focus-within) {
+  .scroll-story-active {
     translate: 0 var(--story-y, 0px);
     opacity: var(--story-opacity, 1);
   }
 
-  .reveal.is-visible:not(:focus-within), .hero-entrance:not(:focus-within) {
+  .reveal.is-visible, .hero-entrance {
     animation: reveal-enter var(--motion-slow) var(--motion-ease) var(--reveal-delay, 0ms) backwards;
+  }
+
+  .scroll-story-active:focus-within, .reveal.is-visible:focus-within, .hero-entrance:focus-within {
+    opacity: 1 !important;
+    animation-play-state: paused;
   }
 
   .hero-entrance { --reveal-y: 14px; }

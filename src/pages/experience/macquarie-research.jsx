@@ -226,7 +226,7 @@ export default function Page() {
       </section>
 
 
-      <section className="detail-content detail-content--actions detail-theme--warm" data-detail-nav="light">
+      <section className="detail-content detail-content--actions detail-theme--dark" data-detail-nav="dark">
         <div className="container">
           <article className="detail-section">
             <div className="detail-cta">
