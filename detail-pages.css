@@ -116,6 +116,11 @@
   padding-block: 96px;
 }
 
+.detail-content,
+.detail-related {
+  border-radius: 24px 24px 0 0;
+}
+
 .detail-content .container {
   max-width: var(--max-width);
 }
@@ -336,12 +341,12 @@
   color: var(--yellow);
 }
 
-.detail-disclaimer {
-  padding-bottom: 8px;
+.detail-content--actions {
+  padding-block: 32px;
 }
 
-.detail-final {
-  padding-top: 16px;
+.detail-content--actions .detail-actions {
+  margin-top: 0;
 }
 
 /* Related Work Section */
@@ -450,6 +455,11 @@
   .detail-content,
   .detail-related {
     padding-block: 72px;
+    border-radius: 16px 16px 0 0;
+  }
+
+  .detail-content--actions {
+    padding-block: 32px;
   }
 
   .detail-section h2,
@@ -498,6 +508,12 @@
   border-radius: 12px;
   background: var(--white);
   border: 1px solid var(--border);
+}
+
+.detail-gallery .detail-image {
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  background: var(--surface);
 }
 
 .detail-screenshots .detail-screenshot {
