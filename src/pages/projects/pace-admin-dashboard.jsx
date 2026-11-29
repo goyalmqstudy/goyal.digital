@@ -1,4 +1,6 @@
-export default function Page() {
+import DetailSection from '../../components/DetailSection.jsx'
+
+export default function Page({ storyVisual }) {
   return (
     <main id="main" tabIndex="-1">
 
@@ -7,7 +9,7 @@ export default function Page() {
           <div className="detail-hero-content">
             <p className="detail-category">Industry Project · University Collaboration</p>
             <h1 className="detail-title">COMP3850 — PACE</h1>
-            <p className="detail-subtitle">An industry administration dashboard for digital workflow and business operations management.</p>
+            <p className="detail-subtitle">A university-industry software project focused on an administration dashboard for business workflows.</p>
 
             <div className="detail-meta">
               <div className="detail-meta-item">
@@ -28,24 +30,25 @@ export default function Page() {
               <a href="../index.html#projects">Back to Projects</a>
             </div>
           </div>
+          {storyVisual}
         </div>
       </section>
 
 
       <section className="detail-content detail-theme--ivory" data-detail-nav="light">
         <div className="container">
-          <article className="detail-section">
+          <DetailSection className="detail-section">
             <h2>Project <span className="detail-heading-accent">Overview</span></h2>
             <p className="detail-section-intro">COMP3850 — PACE is a university industry collaboration project involving the development of a comprehensive administration dashboard for an external industry sponsor. The project brought together student developers, university supervisors, and industry stakeholders to solve real business challenges through software engineering.</p>
             <p className="detail-copy-text">The project provided practical experience in industry collaboration, requirements management, software engineering processes, and professional project delivery.</p>
-          </article>
+          </DetailSection>
         </div>
       </section>
 
 
       <section className="detail-content detail-theme--stone" data-detail-nav="light">
         <div className="container">
-          <article className="detail-section">
+          <DetailSection className="detail-section">
             <h2>The <span className="detail-heading-accent">Problem</span></h2>
             <p className="detail-section-intro">The external industry sponsor required a centralised digital environment to streamline business administration and operational workflows. Manual processes were inefficient, error-prone, and difficult to scale as the business grew.</p>
 
@@ -57,14 +60,14 @@ export default function Page() {
               <li>Lack of visibility into operational metrics</li>
               <li>Communication gaps between teams</li>
             </ul>
-          </article>
+          </DetailSection>
         </div>
       </section>
 
 
       <section className="detail-content detail-theme--dark" data-detail-nav="dark">
         <div className="container">
-          <article className="detail-section">
+          <DetailSection className="detail-section">
             <h2>The <span className="detail-heading-accent">Solution</span></h2>
             <p className="detail-section-intro">A comprehensive web-based administration dashboard designed to centralise business operations and automate workflows.</p>
 
@@ -82,14 +85,14 @@ export default function Page() {
                 <p>Centralised handling of proposals, contracts, and business documents.</p>
               </div>
             </div>
-          </article>
+          </DetailSection>
         </div>
       </section>
 
 
       <section className="detail-content detail-theme--ivory" data-detail-nav="light">
         <div className="container">
-          <article className="detail-section">
+          <DetailSection className="detail-section">
             <h2>My Contributions</h2>
             <p className="detail-copy-text">My work on this project encompassed multiple areas:</p>
 
@@ -99,14 +102,14 @@ export default function Page() {
               <li><strong>Backend Development</strong> — Supporting the development team with API and database work</li>
               <li><strong>Documentation Lead</strong> — Coordinating the creation of final project deliverables and ensuring clear, complete documentation</li>
             </ul>
-          </article>
+          </DetailSection>
         </div>
       </section>
 
 
       <section className="detail-content detail-theme--deep-stone" data-detail-nav="light">
         <div className="container">
-          <article className="detail-section">
+          <DetailSection className="detail-section">
             <h2>Challenges & Solutions</h2>
             <p className="detail-section-intro">Industry projects present unique challenges different from academic coursework.</p>
 
@@ -124,14 +127,14 @@ export default function Page() {
                 <p>Translating between technical and business language to ensure alignment between development and sponsor expectations.</p>
               </div>
             </div>
-          </article>
+          </DetailSection>
         </div>
       </section>
 
 
       <section className="detail-content detail-theme--stone" data-detail-nav="light">
         <div className="container">
-          <article className="detail-section">
+          <DetailSection className="detail-section">
             <h2>Professional Learning</h2>
             <p className="detail-copy-text">This project provided valuable lessons in professional software development:</p>
 
@@ -143,14 +146,14 @@ export default function Page() {
               <li>Testing and quality assurance are investments that pay off</li>
               <li>Professional software projects involve constraints that academic projects often don't</li>
             </ul>
-          </article>
+          </DetailSection>
         </div>
       </section>
 
 
       <section className="detail-content detail-theme--yellow" data-detail-nav="yellow">
         <div className="container">
-          <article className="detail-section">
+          <DetailSection className="detail-section">
             <h2>Outcome</h2>
             <p className="detail-copy-text">The PACE project successfully delivered a functional administration dashboard that addressed the sponsor's core business needs. Beyond the product itself, the project demonstrated how university-industry collaboration can bridge academic learning and professional practice.</p>
 
@@ -159,7 +162,7 @@ export default function Page() {
             <div className="detail-cta" style={{ marginTop: '48px' }}>
               <a href="../index.html#experience" className="button button-primary">More Experience</a>
             </div>
-          </article>
+          </DetailSection>
         </div>
       </section>
     </main>

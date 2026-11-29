@@ -1,19 +1,33 @@
 export default function Page() {
   return (
     <main id="main" tabIndex="-1">
-      <section className="scene scene--hero" id="home" tabIndex="-1">
+      <section className="scene scene--hero" id="home" data-nav-theme="dark" tabIndex="-1">
         <div className="hero container">
-        <div className="hero-content">
-          <p className="eyebrow"><span className="status-dot" aria-hidden="true"></span>Full-Stack Software Developer</p>
-          <h1>Building software.<br /><span className="heading-accent">Creating impact.</span></h1>
-          <p className="hero-intro">I’m Lakshya Goyal, a Sydney-based developer creating thoughtful digital products across full-stack development, AI and interface design.</p>
-          <p className="disciplines">Full-Stack Development <span>·</span> AI &amp; Machine Learning <span>·</span> UI/UX</p>
-          <div className="actions">
-            <a className="button button-primary" href="#projects">Explore my work <span aria-hidden="true">↓</span></a>
-            <a className="button button-secondary" href="#contact">Get in touch <span aria-hidden="true">↗</span></a>
+          <div className="hero-content">
+            <p className="eyebrow"><span className="status-dot" aria-hidden="true"></span>Full-Stack Software Developer</p>
+            <h1>I build software that makes complex things <span className="heading-accent">feel simple.</span></h1>
+            <p className="hero-intro">I’m Lakshya Goyal, a Sydney-based developer working across full-stack products, applied AI, and user-focused interface design.</p>
+            <p className="disciplines">Full-Stack Development <span>·</span> AI &amp; Machine Learning <span>·</span> UI/UX</p>
+            <div className="actions">
+              <a className="button button-primary" href="#projects">Explore my work <span aria-hidden="true">↓</span></a>
+              <a className="button button-secondary" href="#contact">Get in touch <span aria-hidden="true">↗</span></a>
+            </div>
           </div>
-        </div>
-        <p className="location-label">Sydney, Australia</p>
+          <figure className="hero-showcase">
+            <div className="hero-showcase-topbar" aria-hidden="true">
+              <span className="hero-showcase-mark"><i></i><i></i><i></i></span>
+              <span>STUDYMATCH / PRODUCT UI</span>
+              <span>01</span>
+            </div>
+            <div className="hero-showcase-screen">
+              <img src="images/studymatch-dashboard.png" alt="StudyMatch dashboard showing suggested study matches" fetchPriority="high" />
+            </div>
+            <figcaption className="hero-showcase-caption">
+              <span><strong>StudyMatch</strong> — built around shared courses and availability.</span>
+              <a href="./projects/studymatch.html">Explore the project <span aria-hidden="true">↗</span></a>
+            </figcaption>
+          </figure>
+          <p className="location-label">Sydney, Australia</p>
         </div>
       </section>
 
@@ -21,21 +35,21 @@ export default function Page() {
         <div className="container about-grid">
           <header className="section-heading">
             <p className="section-number">01 / About</p>
-            <h2>Technology,<br /><span className="heading-accent">with purpose.</span></h2>
+            <h2>Build for the<br /><span className="heading-accent">person using it.</span></h2>
           </header>
           <div className="about-copy">
-            <p className="about-lead">I build clear, reliable software that makes complex problems feel simple.</p>
+            <p className="about-lead">I start by understanding the people, constraints and purpose behind each product.</p>
             <p>My work spans modern web development, applied AI and user-focused interface design. I’m currently completing a Bachelor of Information Technology in Sydney, while continuing to turn ideas into practical, well-crafted products.</p>
             <p>I care about clean implementation, careful detail and technology that works for the people using it.</p>
           </div>
         </div>
       </section>
 
-      <section className="section scene scene--expertise scene--layered scene--stacking expertise" id="expertise" tabIndex="-1">
+      <section className="section scene scene--expertise scene--layered scene--stacking expertise" id="expertise" data-nav-theme="dark" tabIndex="-1">
         <div className="container">
           <header className="section-heading heading-wide">
             <p className="section-number">02 / Expertise</p>
-            <h2>Focused across<br /><span className="heading-accent">the stack.</span></h2>
+            <h2>From the interface<br /><span className="heading-accent">to the system.</span></h2>
             <p className="heading-note">Three complementary areas, brought together to build complete digital experiences.</p>
           </header>
 
@@ -68,11 +82,11 @@ export default function Page() {
         </div>
       </section>
 
-      <section className="section scene scene--experience scene--transition scene--stacking experience" id="experience" tabIndex="-1">
+      <section className="section scene scene--experience scene--transition scene--stacking experience" id="experience" data-nav-theme="yellow" tabIndex="-1">
         <div className="container">
           <header className="section-heading">
             <p className="section-number">03 / Experience</p>
-            <h2>Where I’ve <span className="heading-accent">worked.</span></h2>
+            <h2>Learned through<br /><span className="heading-accent">real collaboration.</span></h2>
           </header>
 
           <div className="timeline">
@@ -116,7 +130,7 @@ export default function Page() {
         <div className="container">
           <header className="section-heading heading-wide">
             <p className="section-number">04 / Projects</p>
-            <h2>Selected <span className="heading-accent">work.</span></h2>
+            <h2>Ideas, made<br /><span className="heading-accent">useful.</span></h2>
           </header>
 
           <div className="project-list">
@@ -203,7 +217,7 @@ export default function Page() {
         <div className="container">
           <header className="section-heading">
             <p className="section-number">05 / Education</p>
-            <h2>Academic <span className="heading-accent">background.</span></h2>
+            <h2>Curiosity, made<br /><span className="heading-accent">practical.</span></h2>
           </header>
 
           <div className="education-list">
@@ -231,7 +245,7 @@ export default function Page() {
         </div>
       </section>
 
-      <section className="scene scene--contact scene--stacking contact" id="contact" tabIndex="-1">
+      <section className="scene scene--contact scene--stacking contact" id="contact" data-nav-theme="dark" tabIndex="-1">
         <div className="container contact-inner">
           <p className="section-number">06 / Contact</p>
           <h2>Let’s build <span className="heading-accent">something meaningful.</span></h2>

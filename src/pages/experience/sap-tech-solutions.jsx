@@ -1,4 +1,6 @@
-export default function Page() {
+import DetailSection from '../../components/DetailSection.jsx'
+
+export default function Page({ storyVisual }) {
   return (
     <main id="main" tabIndex="-1">
 
@@ -7,7 +9,7 @@ export default function Page() {
           <div className="detail-hero-content">
             <p className="detail-category">Full-Stack Developer Intern</p>
             <h1 className="detail-title">SAP Tech Solutions</h1>
-            <p className="detail-subtitle">Building and maintaining modern web applications with full-stack technologies.</p>
+            <p className="detail-subtitle">Building modern web applications across frontend and backend technologies.</p>
 
             <div className="detail-meta">
               <div className="detail-meta-item">
@@ -28,24 +30,25 @@ export default function Page() {
               <a href="../index.html#experience">Back to Experience</a>
             </div>
           </div>
+          {storyVisual}
         </div>
       </section>
 
 
       <section className="detail-content detail-theme--ivory" data-detail-nav="light">
         <div className="container">
-          <article className="detail-section">
+          <DetailSection className="detail-section">
             <h2><span className="detail-heading-accent">Overview</span></h2>
             <p className="detail-section-intro">During my internship at SAP Tech Solutions, I worked as a full-stack developer building and maintaining modern web applications. This role provided hands-on experience across the entire technology stack, from frontend interface development to backend architecture.</p>
             <p className="detail-copy-text">Working with experienced engineers, I gained practical knowledge of professional development workflows, testing practices, and the considerations that go into production-ready applications.</p>
-          </article>
+          </DetailSection>
         </div>
       </section>
 
 
       <section className="detail-content detail-theme--dark" data-detail-nav="dark">
         <div className="container">
-          <article className="detail-section">
+          <DetailSection className="detail-section">
             <h2>Key Responsibilities</h2>
             <p className="detail-copy-text">My work encompassed both frontend and backend development:</p>
 
@@ -63,14 +66,14 @@ export default function Page() {
                 <p>Testing, debugging, code reviews, and documentation to ensure production quality.</p>
               </div>
             </div>
-          </article>
+          </DetailSection>
         </div>
       </section>
 
 
       <section className="detail-content detail-theme--stone" data-detail-nav="light">
         <div className="container">
-          <article className="detail-section">
+          <DetailSection className="detail-section">
             <h2>Technology <span className="detail-heading-accent">Stack</span></h2>
             <p className="detail-section-intro">The projects utilised a modern, full-stack technology approach enabling scalable application development.</p>
 
@@ -100,14 +103,14 @@ export default function Page() {
                 </div>
               </div>
             </div>
-          </article>
+          </DetailSection>
         </div>
       </section>
 
 
       <section className="detail-content detail-theme--deep-stone" data-detail-nav="light">
         <div className="container">
-          <article className="detail-section">
+          <DetailSection className="detail-section">
             <h2>Technical Learning</h2>
             <p className="detail-section-intro">This internship significantly advanced my full-stack development capabilities and understanding of professional software engineering.</p>
 
@@ -125,14 +128,14 @@ export default function Page() {
                 <p>Testing strategies, debugging techniques, code reviews, and practices ensuring production-ready quality.</p>
               </div>
             </div>
-          </article>
+          </DetailSection>
         </div>
       </section>
 
 
       <section className="detail-content detail-theme--deep-stone" data-detail-nav="light">
         <div className="container">
-          <article className="detail-section">
+          <DetailSection className="detail-section">
             <h2>Professional Development</h2>
             <p className="detail-copy-text">Beyond technical skills, this experience reinforced important professional development principles:</p>
 
@@ -146,18 +149,18 @@ export default function Page() {
               <li>Problem-solving and debugging techniques</li>
               <li>Continuous improvement mindset in development practices</li>
             </ul>
-          </article>
+          </DetailSection>
         </div>
       </section>
 
 
       <section className="detail-content detail-content--actions detail-theme--dark" data-detail-nav="dark">
         <div className="container">
-          <article className="detail-section">
+          <DetailSection className="detail-section">
             <div className="detail-cta">
               <a href="../index.html#projects" className="button button-primary">View All Projects</a>
             </div>
-          </article>
+          </DetailSection>
         </div>
       </section>
     </main>

@@ -12,6 +12,7 @@ const requestFrame = callback => {
   frames.add(id)
 }
 const header = document.querySelector('.site-header')
+const storyProgress = document.querySelector('.story-progress')
 const navAnchors = [...document.querySelectorAll('.nav-links a')]
 const mobileNav = window.matchMedia('(max-width: 760px)')
 
@@ -20,17 +21,33 @@ const detailSections = [...document.querySelectorAll('[data-detail-nav], .detail
 const stickyScenes = document.querySelectorAll('.scene--stacking')
 let scheduled = false
 
+function setNavTheme(theme) {
+  for (const element of [header, storyProgress]) {
+    if (!element) continue
+    element.classList.toggle('nav-theme-dark', theme === 'dark')
+    element.classList.toggle('nav-theme-yellow', theme === 'yellow')
+  }
+}
+
 function updateHeader() {
   scheduled = false
   if (!header) return
-  const edge = header.offsetHeight
+  const edge = Math.max(
+    header.offsetHeight + (storyProgress?.offsetHeight ?? 0),
+    window.innerHeight * 0.35
+  )
   if (homeSections.length) {
     let active
     for (const section of homeSections) {
       if (section.getBoundingClientRect().top <= edge + 20) active = section
     }
+    if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1) {
+      active = homeSections.at(-1)
+    }
+    const current = active ?? homeSections[0]
+    setNavTheme(current?.dataset.navTheme)
     navAnchors.forEach(anchor => {
-      if (anchor.hash === '#' + (active?.id ?? 'home')) anchor.setAttribute('aria-current', 'location')
+      if (anchor.hash === '#' + (current?.id ?? 'home')) anchor.setAttribute('aria-current', 'location')
       else anchor.removeAttribute('aria-current')
     })
   } else {
@@ -38,6 +55,7 @@ function updateHeader() {
       const rect = section.getBoundingClientRect()
       return rect.top <= edge && rect.bottom > edge
     })
+    setNavTheme(active?.dataset.detailNav)
     header.classList.toggle('detail-nav-dark', active?.dataset.detailNav === 'dark')
     header.classList.toggle('detail-nav-yellow', active?.dataset.detailNav === 'yellow')
   }
@@ -53,7 +71,7 @@ function scheduleHeader() {
 function updateStickyOffsets() {
   if (stickyScenes.length && !mobileNav.matches) {
     const viewportHeight = document.documentElement.clientHeight
-    const headerHeight = header?.offsetHeight ?? 0
+    const headerHeight = (header?.offsetHeight ?? 0) + (storyProgress?.offsetHeight ?? 0)
     // Long sections pin only after their bottom has entered the viewport.
     stickyScenes.forEach(scene => {
       const top = Math.min(headerHeight, viewportHeight - scene.offsetHeight)
@@ -68,6 +86,7 @@ if (stickyScenes.length) {
     const resizeObserver = new ResizeObserver(updateStickyOffsets)
     observers.push(resizeObserver)
     stickyScenes.forEach(scene => resizeObserver.observe(scene))
+    if (storyProgress) resizeObserver.observe(storyProgress)
   }
   listen(window, 'resize', updateStickyOffsets)
   updateStickyOffsets()
@@ -188,8 +207,8 @@ if (!reduceMotion && 'IntersectionObserver' in window) {
   })
 
   const heroElements = document.querySelectorAll(
-    '.hero .eyebrow, .hero h1, .hero .hero-intro, .hero .disciplines, .hero .actions, ' +
-    '.detail-category, .detail-title, .detail-subtitle, .detail-meta, .detail-breadcrumb'
+    '.hero .eyebrow, .hero h1, .hero .hero-intro, .hero .disciplines, .hero .actions, .hero-showcase, ' +
+    '.detail-category, .detail-title, .detail-subtitle, .detail-meta, .detail-breadcrumb, .detail-story-visual'
   )
   heroElements.forEach((element, index) => {
     element.classList.add('hero-entrance')
@@ -223,7 +242,8 @@ return () => {
     slider.removeAttribute('aria-roledescription')
   })
   document.querySelectorAll('.scene--layered, .scene--transition').forEach(element => element.classList.remove('is-visible'))
-  header?.classList.remove('is-scrolled', 'detail-nav-dark', 'detail-nav-yellow')
+  header?.classList.remove('is-scrolled', 'detail-nav-dark', 'detail-nav-yellow', 'nav-theme-dark', 'nav-theme-yellow')
+  storyProgress?.classList.remove('nav-theme-dark', 'nav-theme-yellow')
   navAnchors.forEach(anchor => anchor.removeAttribute('aria-current'))
 }
 }

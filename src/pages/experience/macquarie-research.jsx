@@ -1,4 +1,6 @@
-export default function Page() {
+import DetailSection from '../../components/DetailSection.jsx'
+
+export default function Page({ storyVisual }) {
   return (
     <main id="main" tabIndex="-1">
 
@@ -7,7 +9,7 @@ export default function Page() {
           <div className="detail-hero-content">
             <p className="detail-category">Research Internship</p>
             <h1 className="detail-title">Macquarie University</h1>
-            <p className="detail-subtitle">Computer vision research and deep learning model evaluation.</p>
+            <p className="detail-subtitle">Evaluating deep-learning models for computer-vision research.</p>
 
             <div className="detail-meta">
               <div className="detail-meta-item">
@@ -32,24 +34,25 @@ export default function Page() {
               <a href="../index.html#experience">Back to Experience</a>
             </div>
           </div>
+          {storyVisual}
         </div>
       </section>
 
 
       <section className="detail-content detail-theme--ivory" data-detail-nav="light">
         <div className="container">
-          <article className="detail-section">
+          <DetailSection className="detail-section">
             <h2>Research <span className="detail-heading-accent">Focus</span></h2>
             <p className="detail-section-intro">During my MURI internship at Macquarie University, I contributed to research investigating the application of pretrained neural networks for colorectal histopathological image classification.</p>
             <p className="detail-copy-text">The work combined computer vision, transfer learning, and rigorous model evaluation methodologies, providing practical insights into research methodology, deep learning applications, and the evaluation of machine learning models in a structured academic environment.</p>
-          </article>
+          </DetailSection>
         </div>
       </section>
 
 
       <section className="detail-content detail-theme--stone" data-detail-nav="light">
         <div className="container">
-          <article className="detail-section">
+          <DetailSection className="detail-section">
             <h2>Dataset and Preparation</h2>
             <p className="detail-section-intro">The research utilised the EBHI (European Breast and Histology) dataset, containing 5,532 histopathology images across five diagnostic categories and four microscope magnifications.</p>
 
@@ -61,14 +64,14 @@ export default function Page() {
               <li>Implementation of preprocessing workflows</li>
               <li>Development of Python-based data handling scripts</li>
             </ul>
-          </article>
+          </DetailSection>
         </div>
       </section>
 
 
       <section className="detail-content detail-theme--deep-stone" data-detail-nav="light">
         <div className="container">
-          <article className="detail-section">
+          <DetailSection className="detail-section">
             <h2>Research <span className="detail-heading-accent">Methodology</span></h2>
             <p className="detail-section-intro">The research followed rigorous evaluation practices to ensure reproducibility and reliability, including proper train-validation-test splits, standardised metrics, and careful documentation.</p>
 
@@ -86,14 +89,14 @@ export default function Page() {
                 <p>Transparent reporting of hyperparameters, configurations, and both successes and limitations.</p>
               </div>
             </div>
-          </article>
+          </DetailSection>
         </div>
       </section>
 
 
       <section className="detail-content detail-theme--dark" data-detail-nav="dark">
         <div className="container">
-          <article className="detail-section">
+          <DetailSection className="detail-section">
             <h2>Deep Learning Models</h2>
             <p className="detail-section-intro">Multiple pretrained neural network architectures were evaluated, leveraging transfer learning to maximise performance with the available dataset.</p>
 
@@ -123,14 +126,14 @@ export default function Page() {
                 </div>
               </div>
             </div>
-          </article>
+          </DetailSection>
         </div>
       </section>
 
 
       <section className="detail-content detail-theme--stone" data-detail-nav="light">
         <div className="container">
-          <article className="detail-section">
+          <DetailSection className="detail-section">
             <h2>Technology <span className="detail-heading-accent">Stack</span></h2>
             <p className="detail-copy-text">All work was conducted using industry-standard Python ML/AI libraries enabling iterative development and transparent documentation:</p>
 
@@ -160,14 +163,14 @@ export default function Page() {
                 </div>
               </div>
             </div>
-          </article>
+          </DetailSection>
         </div>
       </section>
 
 
       <section className="detail-content detail-theme--white" data-detail-nav="light">
         <div className="container">
-          <article className="detail-section">
+          <DetailSection className="detail-section">
             <h2>Research in Action</h2>
             <p className="detail-section-intro">Presenting Colorectal Histopathology research findings at Macquarie University, demonstrating deep learning applications in medical imaging and engaging with the research community.</p>
 
@@ -181,14 +184,14 @@ export default function Page() {
                 <figcaption>Collaborating with colleagues on research insights and demonstrating practical deep learning implementations</figcaption>
               </figure>
             </div>
-          </article>
+          </DetailSection>
         </div>
       </section>
 
 
       <section className="detail-content detail-theme--ivory" data-detail-nav="light">
         <div className="container">
-          <article className="detail-section">
+          <DetailSection className="detail-section">
             <h2>Research Poster</h2>
             <p className="detail-section-intro">The final MURI poster presents the project question, dataset, experimental process, model findings and practical limitations.</p>
 
@@ -196,14 +199,14 @@ export default function Page() {
               <img src="../images/muri-research-poster.png" width="5960" height="4210" alt="MURI research poster presented at Macquarie University" className="detail-visual-image" loading="lazy" />
               <figcaption className="detail-caption">MURI Research 2026 — Colorectal Histopathological Image Classification Using Deep Learning</figcaption>
             </figure>
-          </article>
+          </DetailSection>
         </div>
       </section>
 
 
       <section className="detail-content detail-theme--deep-stone" data-detail-nav="light">
         <div className="container">
-          <article className="detail-section">
+          <DetailSection className="detail-section">
             <h2>Professional Development</h2>
             <p className="detail-copy-text">This internship developed both technical and professional research skills:</p>
 
@@ -221,18 +224,18 @@ export default function Page() {
                 <p>Technical writing, research communication, working with academic supervisors, and collaborating on peer-reviewed outcomes.</p>
               </div>
             </div>
-          </article>
+          </DetailSection>
         </div>
       </section>
 
 
       <section className="detail-content detail-content--actions detail-theme--dark" data-detail-nav="dark">
         <div className="container">
-          <article className="detail-section">
+          <DetailSection className="detail-section">
             <div className="detail-cta">
               <a href="../projects/histopathology.html" className="button button-primary">View Research Project</a>
             </div>
-          </article>
+          </DetailSection>
         </div>
       </section>
     </main>

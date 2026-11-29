@@ -1,4 +1,6 @@
-export default function Page() {
+import DetailSection from '../../components/DetailSection.jsx'
+
+export default function Page({ storyVisual }) {
   return (
     <main id="main" tabIndex="-1">
 
@@ -7,7 +9,7 @@ export default function Page() {
           <div className="detail-hero-content">
             <p className="detail-category">Full-Stack Web Application</p>
             <h1 className="detail-title">StudyMatch</h1>
-            <p className="detail-subtitle">Connecting university students through shared units and availability.</p>
+            <p className="detail-subtitle">Helping students find study partners through shared units and availability.</p>
 
             <div className="detail-meta">
               <div className="detail-meta-item">
@@ -32,24 +34,25 @@ export default function Page() {
               <a href="../index.html#projects">Back to Projects</a>
             </div>
           </div>
+          {storyVisual}
         </div>
       </section>
 
 
       <section className="detail-content detail-theme--ivory" data-detail-nav="light">
         <div className="container">
-          <article className="detail-section">
+          <DetailSection className="detail-section">
             <h2>The <span className="detail-heading-accent">Problem</span></h2>
             <p className="detail-section-intro">University students often struggle to find compatible study partners. While shared subjects and overlapping schedules are essential for effective collaboration, there's no built-in mechanism to connect students with similar academic needs and time availability.</p>
             <p className="detail-copy-text">Traditional approaches—posting on forums or asking in class—are inefficient and don't scale. Students waste time searching when they could be studying.</p>
-          </article>
+          </DetailSection>
         </div>
       </section>
 
 
       <section className="detail-content detail-theme--dark" data-detail-nav="dark">
         <div className="container">
-          <article className="detail-section">
+          <DetailSection className="detail-section">
             <h2>How <span className="detail-heading-accent">It Works</span></h2>
             <p className="detail-section-intro">StudyMatch uses an intelligent matching algorithm to recommend compatible study partners based on shared subjects, availability, and study preferences.</p>
 
@@ -67,14 +70,14 @@ export default function Page() {
                 <p>Tools to form and manage study groups directly within the application.</p>
               </div>
             </div>
-          </article>
+          </DetailSection>
         </div>
       </section>
 
 
       <section className="detail-content detail-theme--white detail-screenshot-section" data-detail-nav="light">
         <div className="container">
-          <article className="detail-section">
+          <DetailSection className="detail-section">
             <h2>Application <span className="detail-heading-accent">Screenshots</span></h2>
             <p className="detail-section-intro">Key parts of the StudyMatch experience, from finding compatible students to managing groups and handling study requests.</p>
 
@@ -106,14 +109,14 @@ export default function Page() {
               </div>
               <div className="detail-slider-progress" aria-hidden="true"><span></span></div>
             </div>
-          </article>
+          </DetailSection>
         </div>
       </section>
 
 
       <section className="detail-content detail-theme--ivory" data-detail-nav="light">
         <div className="container">
-          <article className="detail-section">
+          <DetailSection className="detail-section">
             <h2>Key Features</h2>
             <ul className="detail-list">
               <li><strong>Student Registration</strong> — University email verification and secure authentication</li>
@@ -124,14 +127,14 @@ export default function Page() {
               <li><strong>Match Requests</strong> — Send and receive study partnership requests</li>
               <li><strong>Study Groups</strong> — Organise and manage group study sessions</li>
             </ul>
-          </article>
+          </DetailSection>
         </div>
       </section>
 
 
       <section className="detail-content detail-theme--stone" data-detail-nav="light">
         <div className="container">
-          <article className="detail-section">
+          <DetailSection className="detail-section">
             <h2>Technology <span className="detail-heading-accent">Stack</span></h2>
             <div className="detail-tech-grid">
               <div className="detail-tech-block">
@@ -159,14 +162,14 @@ export default function Page() {
                 </ul>
               </div>
             </div>
-          </article>
+          </DetailSection>
         </div>
       </section>
 
 
       <section className="detail-content detail-theme--deep-stone" data-detail-nav="light">
         <div className="container">
-          <article className="detail-section">
+          <DetailSection className="detail-section">
             <h2>Technical Challenges</h2>
             <div className="detail-challenges">
               <div className="detail-challenge">
@@ -182,20 +185,20 @@ export default function Page() {
                 <p>Making the onboarding process smooth enough that users would complete it, while gathering sufficient data for effective matching.</p>
               </div>
             </div>
-          </article>
+          </DetailSection>
         </div>
       </section>
 
 
       <section className="detail-content detail-theme--dark" data-detail-nav="dark">
         <div className="container">
-          <article className="detail-section detail-cta-section">
+          <DetailSection className="detail-section detail-cta-section">
             <h2>Try <span className="detail-heading-accent">StudyMatch</span></h2>
             <p className="detail-section-intro">The application is live and available for use by Macquarie University students.</p>
             <div className="detail-actions">
               <a href="https://studymatch-lrjk.onrender.com/" target="_blank" rel="noreferrer" className="button button-primary">Visit StudyMatch <span aria-hidden="true">↗</span></a>
             </div>
-          </article>
+          </DetailSection>
         </div>
       </section>
 

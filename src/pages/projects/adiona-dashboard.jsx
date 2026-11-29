@@ -1,4 +1,6 @@
-export default function Page() {
+import DetailSection from '../../components/DetailSection.jsx'
+
+export default function Page({ storyVisual }) {
   return (
     <main id="main" tabIndex="-1">
 
@@ -7,7 +9,7 @@ export default function Page() {
           <div className="detail-hero-content">
             <p className="detail-category">Frontend Development · Data Visualisation</p>
             <h1 className="detail-title">Routing Optimisation Analytics Dashboard</h1>
-            <p className="detail-subtitle">Turning complex transport optimisation data into meaningful comparisons and insights.</p>
+            <p className="detail-subtitle">A routing analytics dashboard for comparing transport optimisation scenarios.</p>
 
             <div className="detail-meta">
               <div className="detail-meta-item">
@@ -32,13 +34,14 @@ export default function Page() {
               <a href="../index.html#projects">Back to Projects</a>
             </div>
           </div>
+          {storyVisual}
         </div>
       </section>
 
 
       <section className="detail-content detail-theme--ivory" data-detail-nav="light">
         <div className="container">
-          <article className="detail-section">
+          <DetailSection className="detail-section">
             <h2>The <span className="detail-heading-accent">Problem</span></h2>
             <p className="detail-section-intro">Transport routing optimisation systems solve complex computational problems to find the most efficient delivery routes. However, the output of these systems—thousands of data points covering distances, emissions, routes, and stops—is difficult for stakeholders to interpret.</p>
 
@@ -50,14 +53,14 @@ export default function Page() {
               <li>Detailed information about specific routes and stops</li>
             </ul>
             <p className="detail-copy-text">Presenting raw data in spreadsheets or reports makes these comparisons difficult and time-consuming.</p>
-          </article>
+          </DetailSection>
         </div>
       </section>
 
 
       <section className="detail-content detail-theme--dark" data-detail-nav="dark">
         <div className="container">
-          <article className="detail-section">
+          <DetailSection className="detail-section">
             <h2>How <span className="detail-heading-accent">It Works</span></h2>
             <p className="detail-section-intro">A Vue.js-based analytics dashboard that transforms complex routing data into interactive, visual comparisons. Rather than overwhelming users with numbers, the dashboard highlights insights that matter most: cost savings, environmental benefits, and operational improvements.</p>
 
@@ -75,14 +78,14 @@ export default function Page() {
                 <p>Visualise carbon emissions and environmental impact across different scenarios.</p>
               </div>
             </div>
-          </article>
+          </DetailSection>
         </div>
       </section>
 
 
       <section className="detail-content detail-theme--ivory" data-detail-nav="light">
         <div className="container">
-          <article className="detail-section">
+          <DetailSection className="detail-section">
             <h2>Key Features</h2>
             <p className="detail-copy-text">The dashboard provides comprehensive routing analytics capabilities:</p>
 
@@ -95,14 +98,14 @@ export default function Page() {
               <li><strong>Responsive Design</strong> — Works across desktop, tablet, and mobile devices</li>
               <li><strong>Intuitive Navigation</strong> — Make complex data understandable to all users</li>
             </ul>
-          </article>
+          </DetailSection>
         </div>
       </section>
 
 
       <section className="detail-content detail-theme--stone" data-detail-nav="light">
         <div className="container">
-          <article className="detail-section">
+          <DetailSection className="detail-section">
             <h2>Technology <span className="detail-heading-accent">Stack</span></h2>
             <p className="detail-section-intro">Built using modern frontend technologies with a focus on data processing and presentation.</p>
 
@@ -132,14 +135,14 @@ export default function Page() {
                 </div>
               </div>
             </div>
-          </article>
+          </DetailSection>
         </div>
       </section>
 
 
       <section className="detail-content detail-theme--deep-stone" data-detail-nav="light">
         <div className="container">
-          <article className="detail-section">
+          <DetailSection className="detail-section">
             <h2>My Contributions</h2>
             <p className="detail-copy-text">During my internship at Adiona, I contributed to multiple aspects of the dashboard:</p>
 
@@ -153,14 +156,14 @@ export default function Page() {
               <li>Collaborated with designers and backend developers</li>
               <li>Participated in code reviews and quality assurance</li>
             </ul>
-          </article>
+          </DetailSection>
         </div>
       </section>
 
 
       <section className="detail-content detail-theme--dark" data-detail-nav="dark">
         <div className="container">
-          <article className="detail-section">
+          <DetailSection className="detail-section">
             <h2>Professional Learning</h2>
             <p className="detail-copy-text">This project reinforced important lessons about professional frontend development:</p>
 
@@ -178,21 +181,21 @@ export default function Page() {
                 <p>Large datasets require careful optimisation to maintain responsive interfaces and ensure users can work with real-world data.</p>
               </div>
             </div>
-          </article>
+          </DetailSection>
         </div>
       </section>
 
 
       <section className="detail-content detail-theme--yellow" data-detail-nav="yellow">
         <div className="container">
-          <article className="detail-section">
+          <DetailSection className="detail-section">
             <h2>Impact</h2>
             <p className="detail-copy-text">The dashboard enables Adiona's clients to make faster, more informed decisions about their transport operations. By presenting complex optimisation results in an accessible format, the platform helps businesses realise the value of route optimisation and understand the environmental benefits of their logistics improvements.</p>
 
             <div className="detail-cta" style={{ marginTop: '48px' }}>
               <a href="../experience/adiona.html" className="button button-primary">View Experience</a>
             </div>
-          </article>
+          </DetailSection>
         </div>
       </section>
     </main>

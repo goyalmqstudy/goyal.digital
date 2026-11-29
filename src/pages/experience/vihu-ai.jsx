@@ -1,4 +1,6 @@
-export default function Page() {
+import DetailSection from '../../components/DetailSection.jsx'
+
+export default function Page({ storyVisual }) {
   return (
     <main id="main" tabIndex="-1">
 
@@ -7,7 +9,7 @@ export default function Page() {
           <div className="detail-hero-content">
             <p className="detail-category">Mentorship Program</p>
             <h1 className="detail-title">VIHU AI</h1>
-            <p className="detail-subtitle">Guidance and mentorship in machine learning and artificial intelligence.</p>
+            <p className="detail-subtitle">Learning machine-learning and artificial-intelligence concepts through guided mentorship.</p>
 
             <div className="detail-meta">
               <div className="detail-meta-item">
@@ -28,24 +30,25 @@ export default function Page() {
               <a href="../index.html#experience">Back to Experience</a>
             </div>
           </div>
+          {storyVisual}
         </div>
       </section>
 
 
       <section className="detail-content detail-theme--ivory" data-detail-nav="light">
         <div className="container">
-          <article className="detail-section">
+          <DetailSection className="detail-section">
             <h2>Mentorship <span className="detail-heading-accent">Overview</span></h2>
             <p className="detail-section-intro">The VIHU AI mentorship program provided structured guidance in machine learning and artificial intelligence applications. Through this program, I gained exposure to practical AI methodologies, best practices, and insights from experienced professionals in the field.</p>
             <p className="detail-copy-text">This mentorship complemented my formal education and self-directed learning, providing real-world perspective on how AI and machine learning are applied in professional settings.</p>
-          </article>
+          </DetailSection>
         </div>
       </section>
 
 
       <section className="detail-content detail-theme--dark" data-detail-nav="dark">
         <div className="container">
-          <article className="detail-section">
+          <DetailSection className="detail-section">
             <h2>Learning Areas</h2>
             <p className="detail-section-intro">During the mentorship, I focused on key areas of machine learning and AI.</p>
 
@@ -63,14 +66,14 @@ export default function Page() {
                 <p>Model evaluation, documentation, communication, and best practices.</p>
               </div>
             </div>
-          </article>
+          </DetailSection>
         </div>
       </section>
 
 
       <section className="detail-content detail-theme--stone" data-detail-nav="light">
         <div className="container">
-          <article className="detail-section">
+          <DetailSection className="detail-section">
             <h2>Technology <span className="detail-heading-accent">Stack</span></h2>
             <p className="detail-section-intro">Practical experience with industry-standard machine learning tools and frameworks.</p>
 
@@ -100,14 +103,14 @@ export default function Page() {
                 </div>
               </div>
             </div>
-          </article>
+          </DetailSection>
         </div>
       </section>
 
 
       <section className="detail-content detail-theme--deep-stone" data-detail-nav="light">
         <div className="container">
-          <article className="detail-section">
+          <DetailSection className="detail-section">
             <h2>Key Principles</h2>
             <p className="detail-copy-text">The mentorship reinforced important principles about effective AI and machine learning work:</p>
 
@@ -125,14 +128,14 @@ export default function Page() {
                 <p>Understanding the broader implications and responsibilities that come with developing AI systems.</p>
               </div>
             </div>
-          </article>
+          </DetailSection>
         </div>
       </section>
 
 
       <section className="detail-content detail-theme--ivory" data-detail-nav="light">
         <div className="container">
-          <article className="detail-section">
+          <DetailSection className="detail-section">
             <h2>Integration with Projects</h2>
             <p className="detail-section-intro">The insights gained from VIHU AI mentorship directly informed my research and project work.</p>
 
@@ -142,19 +145,19 @@ export default function Page() {
               <li><strong>Ongoing AI Exploration</strong> — Applying concepts to various problem domains and use cases</li>
             </ul>
             <p className="detail-copy-text">This combination of mentorship guidance and hands-on project experience created a comprehensive learning foundation in AI and machine learning.</p>
-          </article>
+          </DetailSection>
         </div>
       </section>
 
 
       <section className="detail-content detail-content--actions detail-theme--dark" data-detail-nav="dark">
         <div className="container">
-          <article className="detail-section">
+          <DetailSection className="detail-section">
             <div className="detail-actions">
               <a href="../projects/histopathology.html" className="button button-primary">View Histopathology Project</a>
               <a href="./macquarie-research.html" className="button button-secondary">View Macquarie Experience</a>
             </div>
-          </article>
+          </DetailSection>
         </div>
       </section>
     </main>

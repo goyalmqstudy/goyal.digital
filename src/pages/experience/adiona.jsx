@@ -1,4 +1,6 @@
-export default function Page() {
+import DetailSection from '../../components/DetailSection.jsx'
+
+export default function Page({ storyVisual }) {
   return (
     <main id="main" tabIndex="-1">
 
@@ -7,7 +9,7 @@ export default function Page() {
           <div className="detail-hero-content">
             <p className="detail-category">Frontend Developer Intern</p>
             <h1 className="detail-title">Adiona</h1>
-            <p className="detail-subtitle">Developing analytics dashboards for transport routing optimisation.</p>
+            <p className="detail-subtitle">Developing dashboard interfaces that make transport-routing data easier to compare.</p>
 
             <div className="detail-meta">
               <div className="detail-meta-item">
@@ -28,24 +30,25 @@ export default function Page() {
               <a href="../index.html#experience">Back to Experience</a>
             </div>
           </div>
+          {storyVisual}
         </div>
       </section>
 
 
       <section className="detail-content detail-theme--ivory" data-detail-nav="light">
         <div className="container">
-          <article className="detail-section">
+          <DetailSection className="detail-section">
             <h2><span className="detail-heading-accent">Overview</span></h2>
             <p className="detail-section-intro">During my internship at Adiona, I worked as a frontend developer on the transport routing optimisation analytics platform. My role involved building Vue.js components and features that transformed complex optimisation data into meaningful, comparable visualisations for end users.</p>
             <p className="detail-copy-text">This opportunity, supported by the NSW Skills for Net Zero – CSIRO program, provided direct experience working with senior frontend developers on professional-grade applications handling real-world datasets.</p>
-          </article>
+          </DetailSection>
         </div>
       </section>
 
 
       <section className="detail-content detail-theme--dark" data-detail-nav="dark">
         <div className="container">
-          <article className="detail-section">
+          <DetailSection className="detail-section">
             <h2>Key Contributions</h2>
             <p className="detail-copy-text">My work focused on frontend implementation and user experience improvements:</p>
 
@@ -61,14 +64,14 @@ export default function Page() {
               <li>Improved component structure and UI/UX design</li>
               <li>Collaborated on code reviews and best practices</li>
             </ul>
-          </article>
+          </DetailSection>
         </div>
       </section>
 
 
       <section className="detail-content detail-theme--stone" data-detail-nav="light">
         <div className="container">
-          <article className="detail-section">
+          <DetailSection className="detail-section">
             <h2>Technology <span className="detail-heading-accent">Stack</span></h2>
             <p className="detail-section-intro">The project utilised modern frontend technologies for building interactive data visualisations:</p>
 
@@ -98,14 +101,14 @@ export default function Page() {
                 </div>
               </div>
             </div>
-          </article>
+          </DetailSection>
         </div>
       </section>
 
 
       <section className="detail-content detail-theme--white" data-detail-nav="light">
         <div className="container">
-          <article className="detail-section">
+          <DetailSection className="detail-section">
             <h2>Dashboard in Action</h2>
             <p className="detail-section-intro">A demonstration of the routing optimisation analytics dashboard in action, showcasing how complex data is visualised for stakeholders.</p>
 
@@ -115,14 +118,14 @@ export default function Page() {
                 Your browser does not support the video tag. Please upgrade to view this content.
               </video>
             </div>
-          </article>
+          </DetailSection>
         </div>
       </section>
 
 
       <section className="detail-content detail-theme--deep-stone" data-detail-nav="light">
         <div className="container">
-          <article className="detail-section">
+          <DetailSection className="detail-section">
             <h2>Professional Development</h2>
             <p className="detail-section-intro">Working under the guidance of experienced frontend developers, I gained practical exposure to professional development workflows and best practices.</p>
 
@@ -140,14 +143,14 @@ export default function Page() {
                 <p>Git workflows, code reviews, constructive feedback, meeting requirements, and understanding how frontend architecture impacts user experience.</p>
               </div>
             </div>
-          </article>
+          </DetailSection>
         </div>
       </section>
 
 
       <section className="detail-content detail-theme--dark" data-detail-nav="dark">
         <div className="container">
-          <article className="detail-section">
+          <DetailSection className="detail-section">
             <h2>Impact</h2>
             <p className="detail-copy-text">The dashboard enables Adiona's clients to visualise and understand complex transport optimisation results. By presenting data in an accessible format, the application helps stakeholders make informed decisions about routing strategies and their environmental impact.</p>
             <p className="detail-copy-text">My contributions to the UI/UX and component structure helped improve the overall usability and reliability of the platform, reinforcing the importance of clean, maintainable code in production environments.</p>
@@ -155,7 +158,7 @@ export default function Page() {
             <div className="detail-cta" style={{ marginTop: '48px' }}>
               <a href="../projects/adiona-dashboard.html" className="button button-primary">View Project</a>
             </div>
-          </article>
+          </DetailSection>
         </div>
       </section>
     </main>

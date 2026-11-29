@@ -1,5 +1,6 @@
 const storySelectors = [
   '.hero-content',
+  '.hero-showcase',
   '.section-heading',
   '.about-copy',
   '.expertise-grid article',
@@ -9,13 +10,18 @@ const storySelectors = [
   '.education-list article',
   '.contact-inner',
   '.detail-hero-content',
+  '.detail-story-visual',
   '.detail-content:not(.detail-content--actions) .detail-section',
   '.detail-related-card',
 ].join(', ')
 
 export function setupScrollStories() {
   const motion = window.matchMedia('(prefers-reduced-motion: no-preference)')
-  if (!('IntersectionObserver' in window) || !CSS.supports('translate', '0 1px')) return () => {}
+  if (
+    !('IntersectionObserver' in window)
+    || !CSS.supports('translate', '0 1px')
+    || !CSS.supports('scale', '1')
+  ) return () => {}
 
   const elements = [...document.querySelectorAll(storySelectors)]
   const active = new Map()
@@ -27,6 +33,7 @@ export function setupScrollStories() {
     element.classList.remove('scroll-story-active')
     element.style.removeProperty('--story-y')
     element.style.removeProperty('--story-opacity')
+    element.style.removeProperty('--story-scale')
   }
 
   function render() {
@@ -36,13 +43,19 @@ export function setupScrollStories() {
       const top = element.getBoundingClientRect().top - previousY
       const progress = Math.max(0, Math.min(1, (height - top) / (height * 0.65)))
       const eased = progress * progress * (3 - 2 * progress)
-      return { element, y: (1 - eased) * 28, opacity: 0.7 + eased * 0.3 }
+      return {
+        element,
+        y: (1 - eased) * 28,
+        opacity: 0.7 + eased * 0.3,
+        scale: 0.97 + eased * 0.03,
+      }
     })
-    updates.forEach(({ element, y, opacity }) => {
+    updates.forEach(({ element, y, opacity, scale }) => {
       active.set(element, y)
       positions.set(element, y)
       element.style.setProperty('--story-y', `${y}px`)
       element.style.setProperty('--story-opacity', String(opacity))
+      element.style.setProperty('--story-scale', String(scale))
       element.classList.add('scroll-story-active')
     })
   }
@@ -74,9 +87,9 @@ export function setupScrollStories() {
         } else {
           active.delete(entry.target)
         }
-      }, { rootMargin: '100px 0px' })
+      })
       schedule()
-    })
+    }, { rootMargin: '100px 0px' })
     elements.forEach(element => observer.observe(element))
     window.addEventListener('scroll', schedule, { passive: true })
     window.addEventListener('resize', schedule)

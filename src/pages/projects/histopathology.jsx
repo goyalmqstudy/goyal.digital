@@ -1,4 +1,6 @@
-export default function Page() {
+import DetailSection from '../../components/DetailSection.jsx'
+
+export default function Page({ storyVisual }) {
   return (
     <main id="main" tabIndex="-1">
 
@@ -7,7 +9,7 @@ export default function Page() {
           <div className="detail-hero-content">
             <p className="detail-category">Machine Learning Research</p>
             <h1 className="detail-title">Colorectal Histopathology Classification</h1>
-            <p className="detail-subtitle">Investigating pretrained neural networks for automated histopathological image classification.</p>
+            <p className="detail-subtitle">Evaluating pretrained neural networks for histopathological image classification.</p>
 
             <div className="detail-meta">
               <div className="detail-meta-item">
@@ -32,24 +34,25 @@ export default function Page() {
               <a href="../index.html#projects">Back to Projects</a>
             </div>
           </div>
+          {storyVisual}
         </div>
       </section>
 
 
       <section className="detail-content detail-theme--ivory" data-detail-nav="light">
         <div className="container">
-          <article className="detail-section">
+          <DetailSection className="detail-section">
             <h2>Research <span className="detail-heading-accent">Motivation</span></h2>
             <p className="detail-section-intro">Colorectal cancer is a significant public health challenge, and accurate histopathological diagnosis is essential for treatment planning. This research investigates whether deep learning models, particularly transfer learning approaches with pretrained neural networks, can support automated classification of histopathological images.</p>
             <p className="detail-copy-text">Rather than developing novel architectures, the focus was on rigorously evaluating existing state-of-the-art models on a real medical imaging dataset to understand their strengths, limitations, and practical applicability.</p>
-          </article>
+          </DetailSection>
         </div>
       </section>
 
 
       <section className="detail-content detail-theme--stone" data-detail-nav="light">
         <div className="container">
-          <article className="detail-section">
+          <DetailSection className="detail-section">
             <h2>Dataset</h2>
             <p className="detail-section-intro">The research utilised the EBHI (European Breast and Histology) dataset, a comprehensive collection of histopathology images.</p>
 
@@ -68,14 +71,14 @@ export default function Page() {
               </div>
             </div>
             <p className="detail-copy-text">Preparing this dataset required careful preprocessing, validation of image quality, and organisation for machine learning pipelines.</p>
-          </article>
+          </DetailSection>
         </div>
       </section>
 
 
       <section className="detail-content detail-theme--deep-stone" data-detail-nav="light">
         <div className="container">
-          <article className="detail-section">
+          <DetailSection className="detail-section">
             <h2><span className="detail-heading-accent">Methodology</span></h2>
             <p className="detail-section-intro">The research followed a systematic evaluation approach using transfer learning.</p>
 
@@ -86,14 +89,14 @@ export default function Page() {
               <li><strong>Evaluation</strong> — Comprehensive performance analysis and cross-validation</li>
               <li><strong>Analysis</strong> — Investigation of model strengths, weaknesses, and failure modes</li>
             </ul>
-          </article>
+          </DetailSection>
         </div>
       </section>
 
 
       <section className="detail-content detail-theme--dark" data-detail-nav="dark">
         <div className="container">
-          <article className="detail-section">
+          <DetailSection className="detail-section">
             <h2>Models Evaluated</h2>
             <p className="detail-section-intro">Three modern neural network architectures were investigated, all pretrained on ImageNet and fine-tuned on histopathology data.</p>
 
@@ -123,14 +126,14 @@ export default function Page() {
                 </div>
               </div>
             </div>
-          </article>
+          </DetailSection>
         </div>
       </section>
 
 
       <section className="detail-content detail-theme--deep-stone" data-detail-nav="light">
         <div className="container">
-          <article className="detail-section">
+          <DetailSection className="detail-section">
             <h2>Evaluation Metrics</h2>
             <p className="detail-section-intro">Model performance was evaluated using multiple metrics to understand capabilities and limitations.</p>
 
@@ -148,14 +151,14 @@ export default function Page() {
                 <p>Category-specific performance including confusion matrices and investigation of misclassifications.</p>
               </div>
             </div>
-          </article>
+          </DetailSection>
         </div>
       </section>
 
 
       <section className="detail-content detail-theme--stone" data-detail-nav="light">
         <div className="container">
-          <article className="detail-section">
+          <DetailSection className="detail-section">
             <h2>Technology <span className="detail-heading-accent">Stack</span></h2>
             <p className="detail-section-intro">Research implementation using industry-standard Python ML/AI libraries.</p>
 
@@ -185,14 +188,14 @@ export default function Page() {
                 </div>
               </div>
             </div>
-          </article>
+          </DetailSection>
         </div>
       </section>
 
 
       <section className="detail-content detail-theme--white" data-detail-nav="light">
         <div className="container">
-          <article className="detail-section">
+          <DetailSection className="detail-section">
             <h2>Research Presentation</h2>
             <p className="detail-section-intro">Presenting the Colorectal Histopathology research at Macquarie University, discussing findings and deep learning applications in medical imaging.</p>
 
@@ -206,14 +209,14 @@ export default function Page() {
                 <figcaption>Engaging with researchers and discussing the practical applications of the research</figcaption>
               </figure>
             </div>
-          </article>
+          </DetailSection>
         </div>
       </section>
 
 
       <section className="detail-content detail-theme--ivory" data-detail-nav="light">
         <div className="container">
-          <article className="detail-section">
+          <DetailSection className="detail-section">
             <h2>Research Poster</h2>
             <p className="detail-section-intro">The final MURI research poster summarises the methodology, experimental findings, robustness analysis and key limitations.</p>
 
@@ -221,14 +224,14 @@ export default function Page() {
               <img src="../images/muri-research-poster.png" width="5960" height="4210" alt="MURI research poster for Colorectal Histopathological Image Classification Using Deep Learning" className="detail-visual-image" loading="lazy" />
               <figcaption className="detail-caption">MURI Research 2026 — Colorectal Histopathological Image Classification Using Deep Learning</figcaption>
             </figure>
-          </article>
+          </DetailSection>
         </div>
       </section>
 
 
       <section className="detail-content detail-theme--ivory" data-detail-nav="light">
         <div className="container">
-          <article className="detail-section">
+          <DetailSection className="detail-section">
             <h2>Research Contributions</h2>
             <p className="detail-copy-text">This work contributes to understanding:</p>
 
@@ -239,28 +242,28 @@ export default function Page() {
               <li>The importance of rigorous evaluation in medical AI applications</li>
               <li>Best practices for evaluating deep learning models on domain-specific data</li>
             </ul>
-          </article>
+          </DetailSection>
         </div>
       </section>
 
 
       <section className="detail-content detail-disclaimer detail-theme--deep-stone" data-detail-nav="light">
         <div className="container">
-          <article className="detail-section">
+          <DetailSection className="detail-section">
             <h2>Important Disclaimer</h2>
             <p className="detail-copy-text">This research is exploratory and educational. The models developed are research prototypes, not clinically validated diagnostic tools. Any medical application would require extensive additional validation, regulatory approval, and clinical testing before deployment. Research of this nature requires careful ethical consideration and collaboration with medical professionals.</p>
-          </article>
+          </DetailSection>
         </div>
       </section>
 
 
       <section className="detail-content detail-content--actions detail-theme--dark" data-detail-nav="dark">
         <div className="container">
-          <article className="detail-section">
+          <DetailSection className="detail-section">
             <div className="detail-cta">
               <a href="../experience/macquarie-research.html" className="button button-primary">View Research Experience</a>
             </div>
-          </article>
+          </DetailSection>
         </div>
       </section>
     </main>
