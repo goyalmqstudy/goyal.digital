@@ -23,12 +23,14 @@
 | Screenshot carousel | Next button and ArrowRight advance the active screenshot |
 | Reduced motion | With the preference enabled, the scroll-story active class is removed and transform is `none` |
 | Production assets | No failed asset requests or page errors captured during route checks |
-| Live deployment | Not performed |
+| Live deployment | Pushed to `origin/main` as `6223c55`; Hostinger served the homepage and all eight detail routes successfully at 390px |
+| Live browser errors / failed requests | None captured across the nine routes |
+| Live horizontal overflow | None detected across the nine routes at 390px |
 
 ## Deployment constraint
 
-The repository’s `npm run build:deploy` calls `scripts/sync-deploy.js`, which copies the `dist` output over root-level HTML, route folders, assets, images, and favicon. The repository README documents these as generated Hostinger deployment artifacts and instructs keeping older hashed assets for cached pages. The build output can therefore be synchronized without removing old bundles.
+The repository’s `npm run build:deploy` calls `scripts/sync-deploy.js`, which copies the `dist` output over root-level HTML, route folders, assets, images, and favicon. The repository README documents these as generated Hostinger deployment artifacts and instructs keeping older hashed assets for cached pages. The build output was synchronized, committed, and pushed without removing older bundles.
 
 ## Remaining verification
 
-The production preview checks passed. The live site still needs to be checked after the deployment sync is pushed.
+The live site was checked after the push on all nine routes at 390px. Desktop and tablet widths were checked in the production preview; the live check focused on confirming the deployed routes load without horizontal overflow or browser/network errors.
