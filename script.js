@@ -100,23 +100,37 @@ const year = document.querySelector('#year')
 if (year) year.textContent = String(new Date().getFullYear())
 
 document.querySelectorAll('.detail-slider').forEach(slider => {
-  const track = slider.querySelector('.detail-slider-track')
+  const viewport = slider.querySelector('.detail-slider-viewport')
   const slides = [...slider.querySelectorAll('.detail-slide')]
   const previousButton = slider.querySelector('.detail-slider-prev')
   const nextButton = slider.querySelector('.detail-slider-next')
   const status = slider.querySelector('.detail-slider-status')
-  if (!track || slides.length < 2 || !previousButton || !nextButton || !status) return
+  if (!viewport || slides.length < 2 || !previousButton || !nextButton || !status) return
 
   let slideIndex = 0
-  function showSlide(index) {
-    slideIndex = (index + slides.length) % slides.length
-    track.style.transform = `translateX(-${slideIndex * 100}%)`
-    slides.forEach((slide, position) => {
-      slide.setAttribute('aria-hidden', String(position !== slideIndex))
-    })
+  let scrollScheduled = false
+
+  function updateSlideIndex() {
+    scrollScheduled = false
+    const viewportLeft = viewport.getBoundingClientRect().left
+    slideIndex = slides.reduce((closest, slide, index) =>
+      Math.abs(slide.getBoundingClientRect().left - viewportLeft) <
+      Math.abs(slides[closest].getBoundingClientRect().left - viewportLeft) ? index : closest, 0)
     status.textContent = `${slideIndex + 1} / ${slides.length}`
   }
 
+  function showSlide(index) {
+    slideIndex = (index + slides.length) % slides.length
+    const left = viewport.scrollLeft + slides[slideIndex].getBoundingClientRect().left - viewport.getBoundingClientRect().left
+    viewport.scrollTo({ left, behavior: 'auto' })
+    status.textContent = `${slideIndex + 1} / ${slides.length}`
+  }
+
+  viewport.addEventListener('scroll', () => {
+    if (scrollScheduled) return
+    scrollScheduled = true
+    requestAnimationFrame(updateSlideIndex)
+  }, { passive: true })
   previousButton.addEventListener('click', () => showSlide(slideIndex - 1))
   nextButton.addEventListener('click', () => showSlide(slideIndex + 1))
   slider.addEventListener('keydown', event => {
@@ -124,7 +138,7 @@ document.querySelectorAll('.detail-slider').forEach(slider => {
     event.preventDefault()
     showSlide(slideIndex + (event.key === 'ArrowLeft' ? -1 : 1))
   })
-  showSlide(0)
+  updateSlideIndex()
   slider.setAttribute('aria-roledescription', 'carousel')
   slider.classList.add('slider-ready')
 })
