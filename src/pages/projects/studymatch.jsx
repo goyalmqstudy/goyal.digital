@@ -31,7 +31,7 @@ export default function Page({ storyVisual }) {
             </div>
 
             <div className="detail-breadcrumb">
-              <a href="../index.html#projects">Back to Projects</a>
+              <a href="./index.html">Back to Projects overview</a>
             </div>
           </div>
           {storyVisual}
@@ -75,40 +75,17 @@ export default function Page({ storyVisual }) {
       </section>
 
 
-      <section className="detail-content detail-theme--white detail-screenshot-section" data-detail-nav="light">
+      <section className="detail-content detail-theme--white" data-detail-nav="light">
         <div className="container">
           <DetailSection className="detail-section">
-            <h2>Application <span className="detail-heading-accent">Screenshots</span></h2>
-            <p className="detail-section-intro">Key parts of the StudyMatch experience, from finding compatible students to managing groups and handling study requests.</p>
-
-            <div className="detail-slider" role="region" aria-label="StudyMatch application screenshots">
-              <div className="detail-slider-viewport" tabIndex="0" role="group" aria-label="Screenshots, scroll horizontally">
-                <div className="detail-slider-track">
-              <figure className="detail-image-figure detail-slide" role="group" aria-label="Slide 1 of 4">
-                <img src="../images/studymatch-dashboard.png" width="1413" height="768" alt="StudyMatch dashboard showing partner suggestions, study groups and recent activity" className="detail-image detail-screenshot" loading="lazy" />
-                <figcaption>Dashboard with partner recommendations, study groups and recent activity</figcaption>
-              </figure>
-              <figure className="detail-image-figure detail-slide" role="group" aria-label="Slide 2 of 4">
-                <img src="../images/studymatch-find-partners.png" width="1411" height="768" alt="StudyMatch find partners page showing compatible COMP1000 students" className="detail-image detail-screenshot" loading="lazy" />
-                <figcaption>Compatible partner discovery based on shared units and availability</figcaption>
-              </figure>
-              <figure className="detail-image-figure detail-slide" role="group" aria-label="Slide 3 of 4">
-                <img src="../images/studymatch-groups.png" width="1414" height="768" alt="StudyMatch group overview showing weekly availability and members" className="detail-image detail-screenshot" loading="lazy" />
-                <figcaption>Study group overview with shared availability and members</figcaption>
-              </figure>
-              <figure className="detail-image-figure detail-slide" role="group" aria-label="Slide 4 of 4">
-                <img src="../images/studymatch-inbox.png" width="1408" height="768" alt="StudyMatch inbox showing a received study match request" className="detail-image detail-screenshot" loading="lazy" />
-                <figcaption>Inbox workflow for accepting or declining study requests</figcaption>
-              </figure>
-                </div>
-              </div>
-              <div className="detail-slider-controls">
-                <button className="detail-slider-button detail-slider-prev" type="button" aria-label="Previous screenshot">←</button>
-                <p className="detail-slider-status" aria-live="polite">1 / 4</p>
-                <button className="detail-slider-button detail-slider-next" type="button" aria-label="Next screenshot">→</button>
-              </div>
-              <div className="detail-slider-progress" aria-hidden="true"><span></span></div>
-            </div>
+            <h2>From <span className="detail-heading-accent">overlap</span> to a study plan</h2>
+            <p className="detail-section-intro">The product flow connects the core inputs to a useful next step.</p>
+            <ol className="project-flow" aria-label="StudyMatch product flow illustration">
+              <li><span>01</span><strong>Set the context</strong><small>Choose shared units and availability.</small></li>
+              <li><span>02</span><strong>Find overlap</strong><small>Explore compatible study partners.</small></li>
+              <li><span>03</span><strong>Make a plan</strong><small>Send requests and organise groups.</small></li>
+            </ol>
+            <p className="project-illustration-note">Conceptual product-flow illustration; it does not depict a user account or product screenshot.</p>
           </DetailSection>
         </div>
       </section>

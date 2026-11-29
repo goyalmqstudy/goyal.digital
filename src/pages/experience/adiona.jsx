@@ -27,7 +27,7 @@ export default function Page({ storyVisual }) {
             </div>
 
             <div className="detail-breadcrumb">
-              <a href="../index.html#experience">Back to Experience</a>
+              <a href="./index.html">Back to Experience overview</a>
             </div>
           </div>
           {storyVisual}
@@ -109,15 +109,14 @@ export default function Page({ storyVisual }) {
       <section className="detail-content detail-theme--white" data-detail-nav="light">
         <div className="container">
           <DetailSection className="detail-section">
-            <h2>Dashboard in Action</h2>
-            <p className="detail-section-intro">A demonstration of the routing optimisation analytics dashboard in action, showcasing how complex data is visualised for stakeholders.</p>
-
-            <div className="detail-video-wrapper">
-              <video className="detail-video" controls preload="none" playsInline poster="../images/adiona-video-poster.jpg" aria-label="Adiona routing dashboard demonstration" width="1280" height="832">
-                <source src="../images/adiona-video.mp4" type="video/mp4" />
-                Your browser does not support the video tag. Please upgrade to view this content.
-              </video>
-            </div>
+            <h2>From <span className="detail-heading-accent">scenario</span> to comparison</h2>
+            <p className="detail-section-intro">A simplified workflow for exploring transport-routing results, without exposing operational dashboard data.</p>
+            <ol className="experience-role-flow experience-role-flow--wide" aria-label="Routing analysis workflow illustration">
+              <li><span>01</span><strong>Select</strong><small>Choose the scenarios to review.</small></li>
+              <li><span>02</span><strong>Compare</strong><small>Inspect distance and emissions metrics.</small></li>
+              <li><span>03</span><strong>Review</strong><small>Explore route details and export results.</small></li>
+            </ol>
+            <p className="experience-illustration-note">Workflow illustration based on the described features; not a screenshot of the product.</p>
           </DetailSection>
         </div>
       </section>

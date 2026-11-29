@@ -27,7 +27,7 @@ export default function Page({ storyVisual }) {
             </div>
 
             <div className="detail-breadcrumb">
-              <a href="../index.html#projects">Back to Projects</a>
+              <a href="./index.html">Back to Projects overview</a>
             </div>
           </div>
           {storyVisual}
@@ -160,7 +160,7 @@ export default function Page({ storyVisual }) {
             <p className="detail-copy-text">This experience reinforced my understanding of the full software development lifecycle and the importance of requirements, design, implementation, testing, and documentation in professional engineering.</p>
 
             <div className="detail-cta" style={{ marginTop: '48px' }}>
-              <a href="../index.html#experience" className="button button-primary">More Experience</a>
+              <a href="../experience/index.html" className="button button-primary">More Experience</a>
             </div>
           </DetailSection>
         </div>

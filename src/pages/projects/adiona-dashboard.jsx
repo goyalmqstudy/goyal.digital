@@ -31,7 +31,7 @@ export default function Page({ storyVisual }) {
             </div>
 
             <div className="detail-breadcrumb">
-              <a href="../index.html#projects">Back to Projects</a>
+              <a href="./index.html">Back to Projects overview</a>
             </div>
           </div>
           {storyVisual}

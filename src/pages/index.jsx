@@ -16,11 +16,16 @@ export default function Page() {
           <figure className="hero-showcase">
             <div className="hero-showcase-topbar" aria-hidden="true">
               <span className="hero-showcase-mark"><i></i><i></i><i></i></span>
-              <span>STUDYMATCH / PRODUCT UI</span>
+              <span>STUDYMATCH / PRODUCT FLOW</span>
               <span>01</span>
             </div>
-            <div className="hero-showcase-screen">
-              <img src="images/studymatch-dashboard.png" alt="StudyMatch dashboard showing suggested study matches" fetchPriority="high" />
+            <div className="hero-showcase-screen hero-showcase-workflow" role="img" aria-label="A conceptual StudyMatch flow from shared units to available study time to a study connection">
+              <p>Find the right study connection.</p>
+              <div className="hero-showcase-workflow-steps" aria-hidden="true">
+                <span>Shared units</span>
+                <span>Available time</span>
+                <span>Study together</span>
+              </div>
             </div>
             <figcaption className="hero-showcase-caption">
               <span><strong>StudyMatch</strong> — built around shared courses and availability.</span>
@@ -89,6 +94,9 @@ export default function Page() {
             <h2>Learned through<br /><span className="heading-accent">real collaboration.</span></h2>
           </header>
 
+          <div className="experience-overview-link">
+            <a href="./experience/index.html">Explore all experience <span aria-hidden="true">→</span></a>
+          </div>
           <div className="timeline">
             <article>
               <time dateTime="2026">2026</time>
@@ -133,6 +141,9 @@ export default function Page() {
             <h2>Ideas, made<br /><span className="heading-accent">useful.</span></h2>
           </header>
 
+          <div className="project-overview-link">
+            <a href="./projects/index.html">Explore all project stories <span aria-hidden="true">→</span></a>
+          </div>
           <div className="project-list">
             <article className="project-feature">
               <div className="project-info">

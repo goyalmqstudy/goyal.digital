@@ -1270,3 +1270,262 @@ main#main {
   .detail-story-visual-step { min-height: 82px; padding: 9px; }
   .detail-story-visual-caption { grid-template-columns: 1fr; gap: 5px; padding-top: 12px; }
 }
+
+.experience-arc-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 24px;
+  border-top: 1px solid var(--detail-border);
+}
+
+.experience-arc-links a {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 12px;
+  min-width: 0;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--detail-border);
+  font-size: 15px;
+  font-weight: 650;
+  transition: color .2s ease;
+}
+
+.experience-arc-links a:hover,
+.experience-role-link:hover { color: var(--detail-accent); }
+
+.experience-arc-links a > span,
+.experience-role-flow li > span {
+  color: var(--detail-accent);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.experience-arc-links small {
+  color: var(--detail-muted);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.experience-role .detail-section-body { gap: 24px; }
+
+.experience-role-meta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 28px;
+  margin: 0;
+}
+
+.experience-role-meta div { min-width: 0; }
+.experience-role-meta dt {
+  margin-bottom: 6px;
+  color: var(--detail-accent);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.experience-role-meta dd {
+  margin: 0;
+  color: var(--detail-heading);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.experience-role-focus {
+  padding-top: 18px;
+  border-top: 1px solid var(--detail-border);
+}
+
+.experience-role-focus h3 {
+  margin: 0 0 9px;
+  color: var(--detail-heading);
+  font-size: 16px;
+  letter-spacing: -.02em;
+}
+
+.experience-role-focus p {
+  margin: 0;
+  color: var(--detail-text);
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.experience-role-link {
+  justify-self: start;
+  color: var(--detail-heading);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.experience-role-link span { padding-left: 5px; }
+
+.experience-role-flow {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.experience-role-flow li {
+  display: grid;
+  grid-template-columns: 34px minmax(80px, .55fr) minmax(0, 1fr);
+  align-items: baseline;
+  gap: 12px;
+  padding: 15px 0;
+  border-top: 1px solid var(--detail-border);
+}
+
+.experience-role-flow li strong {
+  color: var(--detail-heading);
+  font-size: 14px;
+}
+
+.experience-role-flow li small {
+  color: var(--detail-text);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.experience-role-flow--wide {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  margin-top: 60px;
+}
+
+.experience-role-flow--wide li {
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 5px 12px;
+  padding-top: 18px;
+  border-top-color: rgba(23,23,23,.22);
+}
+
+.experience-role-flow--wide li small { grid-column: 2; }
+
+.experience-illustration-note {
+  margin: 15px 0 0;
+  color: var(--detail-muted);
+  font-size: 11px;
+}
+
+.detail-theme--dark .experience-illustration-note { color: var(--detail-text); }
+
+.experience-research-evidence {
+  margin: 58px 0 0;
+  padding-top: 24px;
+  border-top: 1px solid var(--detail-border);
+}
+
+.experience-research-evidence img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+
+.experience-research-evidence figcaption {
+  margin-top: 12px;
+  color: var(--detail-text);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.experience-index #experience-intro .detail-title { max-width: 12ch; }
+
+.project-chapter-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 24px;
+  border-top: 1px solid var(--detail-border);
+}
+
+.project-chapter-links a {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 12px;
+  min-width: 0;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--detail-border);
+  font-size: 15px;
+  font-weight: 650;
+  transition: color .2s ease;
+}
+
+.project-chapter-links a:hover { color: var(--detail-accent); }
+.project-chapter-links a > span { color: var(--detail-accent); font-size: 11px; font-variant-numeric: tabular-nums; }
+.project-chapter-links small { color: var(--detail-muted); font-size: 11px; font-weight: 500; }
+.project-case .detail-section-body { gap: 24px; }
+
+.project-case-meta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 28px;
+  margin: 0;
+}
+
+.project-case-meta div { min-width: 0; }
+.project-case-meta dt {
+  margin-bottom: 6px;
+  color: var(--detail-accent);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.project-case-meta dd { margin: 0; color: var(--detail-heading); font-size: 14px; line-height: 1.5; }
+.project-case .project-illustration-note { margin: -12px 0 0; color: var(--detail-muted); font-size: 11px; line-height: 1.5; }
+.detail-theme--dark .project-case .project-illustration-note { color: var(--detail-text); }
+.project-case-links { display: flex; flex-wrap: wrap; gap: 18px 28px; }
+
+.project-flow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.project-flow li {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr);
+  align-content: start;
+  gap: 8px 10px;
+  min-width: 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--detail-border);
+}
+
+.project-flow li > span { color: var(--detail-accent); font-size: 10px; font-variant-numeric: tabular-nums; }
+.project-flow li strong { color: var(--detail-heading); font-size: 13px; line-height: 1.4; }
+.project-flow li small { grid-column: 2; color: var(--detail-text); font-size: 12px; line-height: 1.55; }
+
+.project-research-poster {
+  margin: 0;
+  padding: 16px;
+  border: 1px solid var(--detail-border);
+  border-radius: 14px;
+  background: #fff;
+}
+
+.project-research-poster img { display: block; width: 100%; height: auto; }
+.project-research-poster figcaption { margin-top: 12px; color: #525252; font-size: 12px; }
+
+@media (max-width: 760px) {
+  .experience-arc-links { grid-template-columns: 1fr; }
+  .project-chapter-links { grid-template-columns: 1fr; }
+  .project-case-meta { grid-template-columns: 1fr; }
+  .project-flow { grid-template-columns: 1fr; gap: 0; }
+  .project-flow li { grid-template-columns: 30px minmax(0, 1fr); gap: 6px 12px; padding-block: 14px; }
+  .project-flow li small { grid-column: 2; }
+  .project-case-links { flex-direction: column; align-items: flex-start; gap: 14px; }
+  .experience-role-meta { grid-template-columns: 1fr; }
+  .experience-role-flow--wide { grid-template-columns: 1fr; gap: 0; margin-top: 38px; }
+  .experience-role-flow--wide li { grid-template-columns: 30px 1fr; }
+  .experience-role-flow--wide li small { grid-column: 2; }
+  .experience-research-evidence { margin-top: 38px; }
+}

@@ -11,6 +11,8 @@ const pages = [
   'experience/macquarie-research.html',
   'experience/sap-tech-solutions.html',
   'experience/vihu-ai.html',
+  'experience/index.html',
+  'projects/index.html',
 ]
 
 export default defineConfig({

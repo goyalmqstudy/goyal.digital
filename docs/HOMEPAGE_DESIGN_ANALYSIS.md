@@ -2,45 +2,71 @@
 
 ## Scope and source of truth
 
-The homepage is implemented in `src/pages/index.jsx`; the shared shell, route selection, story navigation, and detail-page hero visuals are in `src/App.jsx`. Global visual tokens and layout rules live in `style.css`, detail-page patterns in `detail-pages.css`, and browser interactions in `src/interactions.js` and `src/scrollStories.js`.
+The homepage markup and copy are in `src/pages/index.jsx`. Shared shell, header, chapter navigation, and detail-page presentation are in `src/App.jsx`; global tokens and layout are in `style.css`; interaction logic is in `src/interactions.js` and `src/scrollStories.js`. `site/index.html` is the Vite entry; `vite.config.js` defines nine current static routes. The homepage contains seven chapters: Hero, About, Expertise, Experience, Projects, Education, and Contact.
 
-The site is a small React/Vite static site with nine pre-rendered routes. It uses no animation library. The CSS and JavaScript patterns below are based on the checked-in implementation, not assumptions from the Apple references.
+This analysis describes the current checked-in source and was cross-checked in the local Vite browser at 320, 375, 768, 1024, 1440, and 1920 CSS pixels. It does not imply physical-device testing.
 
-## What makes the homepage coherent
+## Design language
 
-- **A strong opening:** an oversized, tightly tracked headline, one concise introduction, focused discipline labels, and two obvious next actions. A visual product frame balances the copy without overwhelming it.
-- **Repeated editorial rhythm:** section markers, large headings, short explanatory copy, then a purpose-built content pattern. The About section uses a two-column layout; Expertise uses a ruled three-column list; Experience uses a timeline; Projects use alternating visual/text showcases; Education uses a compact chronology.
-- **A limited, contextual palette:** charcoal and warm neutral surfaces form the base. Yellow is reserved for emphasis and interaction. Accent contrast is tuned by surface rather than applied identically everywhere.
-- **Consistent geometry:** shared 1120px maximum content width, 24px mobile gutters (48px total), consistent headline tracking, and a restrained set of borders and corner radii.
-- **Shared navigation:** `Header` and `StoryProgress` are mounted for every route. The chapter strip, progress indicator, keyboard-operable controls, and responsive menu reinforce a single site-wide navigation model.
-- **Motion with a fallback:** `setupInteractions` uses `IntersectionObserver`, passive scroll listeners, and requestAnimationFrame scheduling for reveals and navigation state. `setupScrollStories` applies small translate/opacity/scale changes only when reduced motion is not requested. Reduced-motion users receive the static layout.
-- **Progressive enhancement:** the project uses semantic links and controls, focus styling, skip navigation, alt text, native video controls, and pre-rendered route markup. Interactions enhance rather than replace ordinary page navigation.
+### Composition and page rhythm
 
-## Layout and typography inventory
+- The hero pairs a concise personal introduction and two calls to action with a real StudyMatch dashboard image and caption.
+- Sections use small numbered labels, oversized editorial headings, supporting copy, then a layout specific to their content: two-column About, three-column Expertise, ruled Experience timeline, alternating Project showcases, Education chronology, and a Contact close.
+- Desktop sections use a 1120px maximum container and mostly 48px total side gutters. At widths through 760px the container uses 36px total gutters.
+- The color progression provides chapter contrast: charcoal hero, warm beige About, charcoal Expertise, yellow Experience, pale warm Projects, muted beige Education, and charcoal Contact. Yellow is the brand accent; its exact shade and supporting text colors vary by surface.
+- Borders and rules structure content more often than elevated cards. Rounded corners are concentrated in the hero showcase, selected layered sections, and project visuals.
 
-| Element | Implementation |
+### Typography
+
+The font stack is `-apple-system, BlinkMacSystemFont, system-ui, sans-serif`; no webfont is bundled. The desktop hero heading uses `clamp(52px, 5.5vw, 76px)`, `line-height: 1`, `font-weight: 650`, and `letter-spacing: -.065em`. Section headings use `clamp(42px, 5.5vw, 62px)`, near-1 line height, and tight negative tracking. Body copy uses muted colors and generally generous 1.5–1.7 line height. Mobile overrides the hero heading to `clamp(46px, 12vw, 66px)` and section headings to `clamp(38px, 12vw, 52px)`.
+
+### Layout and responsive rules
+
+| Area | Current implementation |
 |---|---|
-| Main content width | `--max-width: 1120px` |
-| Standard gutters | `.container`: width is capped at 1120px with 24px minimum side gutters |
-| Main navigation | Sticky header, 72px desktop height |
-| Story navigation | Sticky 56px desktop strip; reduced to 52px on small screens |
-| Display headings | `clamp()`-based sizes, tight line-height and negative tracking |
-| Body copy | System sans-serif stack, generally 16–21px with 1.5–1.7 line-height |
-| Font stack | `-apple-system, BlinkMacSystemFont, system-ui, sans-serif` |
-| Motion timing | 450ms medium and 750ms slow tokens; cubic-bezier easing |
+| Main content | `--max-width: 1120px`; centered `.container` |
+| Desktop navigation | Sticky header, approximately 72px high |
+| Chapter navigation | Sticky beneath header; 56px desktop, 52px at 760px and below |
+| Hero | Two columns from 1024px; one column through 1023px |
+| Stacking scenes | Sticky at 761px and above; normal flow at 760px and below |
+| About | Two columns on wider screens; one column on mobile |
+| Expertise | Three columns on wider screens; one column on mobile |
+| Experience | Three-column ruled rows; dates and details reflow to two columns on mobile |
+| Projects | Alternating visual/copy columns on wide screens; visual then copy on mobile |
+| Education | Three-column rows; single-column rows on mobile |
 
-The platform stack resolves to Apple’s system typeface on Apple platforms and an appropriate native system UI font elsewhere. The project does not ship Apple font binaries.
+`main { overflow-x: clip }` prevents horizontal paint spill at the main boundary. It should not be used as evidence that content is correctly laid out; each content component still needs width and wrapping checks.
 
-## Interaction and responsive behavior
+## Scroll, navigation, and interaction architecture
 
-The header changes visual theme in response to the active homepage scene. On mobile, navigation becomes a button-controlled menu with Escape handling and menu-close behavior for link activation. The story bar updates active section and reading progress; its buttons navigate to neighboring sections. Scroll reveals are observer-driven and small rather than continuous, and interactive content can avoid transformation while focused.
+There is no animation library. The header and chapter navigation are sticky. On desktop, each `.scene--stacking` section is also sticky; `ResizeObserver` recalculates its `--scene-sticky-top` from the combined header/chapter height and viewport/scene heights. This permits tall chapters to pin when their lower edge enters the viewport. At widths of 760px and below, scene stacking is disabled.
 
-The homepage stacks major two-column areas below the tablet breakpoint and simplifies interaction on mobile. Project visuals remain paired with their copy; reversed layouts change order on larger screens without changing the reading sequence at narrow widths.
+`setupInteractions` uses passive scroll/resize listeners scheduled through `requestAnimationFrame` to update header theme, active section links, scroll state, and sticky offsets. It uses `ResizeObserver` for scene dimensions and `IntersectionObserver` for one-time reveal entrances. `StoryProgress` separately uses a passive scroll listener plus `requestAnimationFrame` to update the active chapter and page progress. Its previous/next controls navigate through section IDs.
 
-## Design principles carried into the detail routes
+`setupScrollStories` observes selected content and, while it is near the viewport, maps its entry progress to a smoothstep-eased translation (up to 28px), opacity (0.7–1), and scale (0.97–1). It writes values in an animation-frame loop and resets them when the element leaves the observed area. The effect requires `IntersectionObserver`, individual CSS `translate` and `scale` support, and `prefers-reduced-motion: no-preference`. CSS reveal animations are also disabled for reduced-motion preference; smooth scrolling becomes automatic.
 
-The detail routes reuse the homepage shell, system font stack, display typography, charcoal/yellow identity, story navigation, reveal behavior, focus treatment, and restrained motion. They add project-specific evidence (screenshots, research posters, photographs, or a real dashboard video) but retain the same editorial grid and surface palette.
+At mobile widths, the menu button opens a stacked navigation panel. Escape closes it and returns focus to the button. The browser check confirmed opening, closing, and focus return at 390px. A fresh reduced-motion emulation confirmed automatic scroll behavior and no active scroll-story transform.
+
+## Current content and media observations
+
+- The header’s “Experience” and “Projects” links currently point to homepage anchors (`#experience` and `#projects`); the site has individual detail routes but no dedicated listing routes for those categories.
+- The homepage summaries describe roles and projects in one sentence each. They do not yet tell a substantial progression or case-study story; richer narrative belongs on the dedicated pages requested for this redesign.
+- The original hero used a StudyMatch dashboard capture; review found user-like account and message data within the StudyMatch and Adiona media. Those captures were removed from production assets and the hero now uses a clearly labeled product-flow illustration.
+- The repository also contains research and presentation evidence. Use project media selectively and keep diagrams clearly labeled where captures contain user or operational data.
+
+## Runtime checks completed for this phase
+
+- Local homepage loaded at 320, 375, 768, 1024, 1440, and 1920px. At each width, document width equaled viewport width; no horizontal overflow was detected, and the hero image loaded.
+- Computed desktop styles at 1440px matched the source: 76px hero heading, two-column hero, approximately 73px header and 57px chapter strip. At 768px the hero was one column and stacking scenes were sticky; at 375px they returned to normal flow.
+- Chapter navigation moved from chapter 1 to chapter 2 and updated the URL to `#about`; the active title updated after the smooth scroll settled.
+- Mobile menu Escape behavior returned focus to the opener.
+- Reduced-motion emulation disabled smooth scrolling and removed the scroll-story active class.
+- No browser page errors or failed requests were captured during these homepage checks.
+
+## Redesign implications
+
+Keep the homepage’s type, color identity, content width, section labels, navigation, and restrained motion as the benchmark. The missing work is not another homepage redesign: it is two category landing pages with distinct information architecture and substantive evidence-based storytelling, linked from the existing home sections. Use authentic media only when it is appropriate to publish; otherwise use clearly labeled illustrations and do not invent screenshots, outcomes, or metrics.
 
 ## Limits
 
-This analysis describes the repository’s current source. It is not a claim that every transition or browser/platform combination has been measured on physical devices. Visual checks were performed in the integrated browser at representative viewport sizes; the test report records the specific checks run.
+Measurements were collected in an integrated desktop browser at responsive viewport sizes. They are not measurements from physical iOS/Android devices, assistive-technology testing, or a formal WCAG audit. Detailed production build and live-site checks belong to later quality-assurance phases.

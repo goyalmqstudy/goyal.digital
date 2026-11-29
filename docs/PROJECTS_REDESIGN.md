@@ -1,8 +1,8 @@
 # Projects page design and story
 
-## Existing information architecture
+## Information architecture
 
-The homepage `#projects` section is the project index. Four linked detail routes carry the case studies:
+The homepage keeps its concise `#projects` showcase and links to the dedicated `/projects/` narrative. Four existing detail routes remain the in-depth case studies:
 
 - `projects/studymatch.html`
 - `projects/histopathology.html`
@@ -13,24 +13,23 @@ The overview uses alternating visual-and-copy showcases. Detail routes share the
 
 ## Project storytelling
 
-Each page keeps claims tied to the existing repository content:
+The overview uses four distinct narratives and only the evidence available in the repository:
 
-- **StudyMatch:** student matching problem, matching/authentication/group features, application screenshots, stack, challenges, and live link.
-- **Histopathology:** dataset and research methodology, architectures/metrics, research presentation, poster, and limitations/evaluation material where present.
-- **PACE:** verified team/industry project context, product workflows, supplied project information, and technical choices.
-- **Adiona dashboard:** routing analytics context, frontend contributions, video demonstration, technologies, and professional learning.
+- **StudyMatch:** student need, backend role, documented feature flow, stack, and existing live link.
+- **Histopathology:** the research question and evaluation approach, with the research poster as the artifact. The overview avoids unsupported performance claims.
+- **PACE:** the university-industry team context and documented requirements, backend-support, and documentation contributions; no sponsor identity or unverified delivery claim is added.
+- **Adiona:** documented Vue.js dashboard work and a clearly labeled route-comparison workflow illustration.
 
-The design emphasizes the problem, contribution, implementation, and real evidence. It does not invent performance statistics, testimonials, or outcomes. A technology label is supporting metadata, not the headline proof of engineering ability.
+The product/process diagrams are explicitly described as illustrations, not product screenshots. The original StudyMatch captures and Adiona dashboard recording contained user-like account, message, contact, and operational data, so those media files were removed from both source and production asset directories. The homepage and detail pages now use conceptual workflow diagrams instead; no live account or operational dashboard capture is included.
 
 ## Visual and interaction decisions
 
-- A dark editorial hero pairs the project statement with its authentic product/research image or a restrained explanatory diagram.
-- Story sections use the homepage’s neutral/charcoal surfaces, type hierarchy, maximum width, yellow-centered identity, and clear dividing rhythm.
-- Project screenshots, research posters, and videos remain in contextual sections and retain alt text/captions or native controls.
-- The existing screenshot slider supports buttons, keyboard arrows, and horizontal touch scrolling.
-- “More work” provides a clear next project path without turning the whole page into a generic card grid.
-- Reduced motion and responsive stacking follow the shared site implementation.
+- The dark editorial hero uses a conceptual process diagram rather than pretending to show a product screen.
+- Each project gets its own editorial section and evidence treatment, using the site’s shared typography, container, accent, chapter navigation, and responsive behavior.
+- The research poster is real project evidence and opens at full size for legibility.
+- Normal anchor navigation, the shared story progress controls, and direct case-study links remain available.
+- Reduced motion follows the shared site implementation.
 
 ## Limits
 
-There is no standalone projects index route in the current route map; the homepage section is the index. The redesign therefore covers the homepage’s featured-project path and all four project detail routes without inventing a second directory page.
+Several detailed claims on the existing case-study pages have not been independently substantiated and are intentionally not repeated in the overview. The new project overview route is included in the static build and preserves all four detail routes.
