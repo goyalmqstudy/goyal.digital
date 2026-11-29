@@ -584,6 +584,11 @@ a, button, video { scroll-margin-block: calc(var(--header-height) + 8px) 12px; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .scroll-story-active:not(:focus-within) {
+    translate: 0 var(--story-y, 0px);
+    opacity: var(--story-opacity, 1);
+  }
+
   .reveal.is-visible:not(:focus-within), .hero-entrance:not(:focus-within) {
     animation: reveal-enter var(--motion-slow) var(--motion-ease) var(--reveal-delay, 0ms) backwards;
   }

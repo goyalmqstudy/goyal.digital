@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { setupInteractions } from './interactions.js'
+import { setupScrollStories } from './scrollStories.js'
 import Home from './pages/index.jsx'
 import AdionaProject from './pages/projects/adiona-dashboard.jsx'
 import Histopathology from './pages/projects/histopathology.jsx'
@@ -76,6 +77,7 @@ function Header({ home }) {
 
 export default function App({ page }) {
   useEffect(() => setupInteractions(), [])
+  useEffect(() => setupScrollStories(), [])
   const Page = pages[page]
   if (!Page) throw new Error(`Unknown page: ${page}`)
   const home = page === 'index.html'
