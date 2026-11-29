@@ -1,38 +1,19 @@
+export function setupInteractions() {
+const controller = new AbortController()
+const observers = []
+const frames = new Set()
+const listen = (target, type, listener, options = {}) =>
+  target.addEventListener(type, listener, { ...options, signal: controller.signal })
+const requestFrame = callback => {
+  const id = requestAnimationFrame(() => {
+    frames.delete(id)
+    callback()
+  })
+  frames.add(id)
+}
 const header = document.querySelector('.site-header')
-const menuButton = document.querySelector('.menu-button')
-const navLinks = document.querySelector('.nav-links')
 const navAnchors = [...document.querySelectorAll('.nav-links a')]
 const mobileNav = window.matchMedia('(max-width: 760px)')
-
-function setMenu(open) {
-  navLinks.classList.toggle('open', open)
-  menuButton.setAttribute('aria-expanded', String(open))
-  menuButton.setAttribute('aria-label', open ? 'Close menu' : 'Open menu')
-}
-
-if (menuButton && navLinks) {
-  menuButton.addEventListener('click', () => setMenu(!navLinks.classList.contains('open')))
-  navLinks.addEventListener('click', event => {
-    const anchor = event.target.closest('a[href]')
-    if (!anchor || !navLinks.classList.contains('open')) return
-
-    setMenu(false)
-    if (anchor.hash && anchor.origin === location.origin && anchor.pathname === location.pathname) {
-      document.getElementById(anchor.hash.slice(1))?.focus({ preventScroll: true })
-    }
-  })
-  document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && navLinks.classList.contains('open')) {
-      setMenu(false)
-      menuButton.focus()
-    }
-  })
-  window.addEventListener('resize', () => {
-    if (!mobileNav.matches) setMenu(false)
-  })
-  window.addEventListener('pageshow', () => setMenu(false))
-  document.documentElement.classList.add('menu-ready')
-}
 
 const homeSections = [...document.querySelectorAll('main > .scene[id]')]
 const detailSections = [...document.querySelectorAll('[data-detail-nav], .detail-related, footer')]
@@ -66,7 +47,7 @@ function updateHeader() {
 function scheduleHeader() {
   if (scheduled) return
   scheduled = true
-  requestAnimationFrame(updateHeader)
+  requestFrame(updateHeader)
 }
 
 function updateStickyOffsets() {
@@ -85,15 +66,16 @@ function updateStickyOffsets() {
 if (stickyScenes.length) {
   if ('ResizeObserver' in window) {
     const resizeObserver = new ResizeObserver(updateStickyOffsets)
+    observers.push(resizeObserver)
     stickyScenes.forEach(scene => resizeObserver.observe(scene))
   }
-  window.addEventListener('resize', updateStickyOffsets)
+  listen(window, 'resize', updateStickyOffsets)
   updateStickyOffsets()
 }
 
-window.addEventListener('scroll', scheduleHeader, { passive: true })
-window.addEventListener('resize', scheduleHeader)
-window.addEventListener('pageshow', scheduleHeader)
+listen(window, 'scroll', scheduleHeader, { passive: true })
+listen(window, 'resize', scheduleHeader)
+listen(window, 'pageshow', scheduleHeader)
 updateHeader()
 
 const year = document.querySelector('#year')
@@ -126,14 +108,14 @@ document.querySelectorAll('.detail-slider').forEach(slider => {
     status.textContent = `${slideIndex + 1} / ${slides.length}`
   }
 
-  viewport.addEventListener('scroll', () => {
+  listen(viewport, 'scroll', () => {
     if (scrollScheduled) return
     scrollScheduled = true
-    requestAnimationFrame(updateSlideIndex)
+    requestFrame(updateSlideIndex)
   }, { passive: true })
-  previousButton.addEventListener('click', () => showSlide(slideIndex - 1))
-  nextButton.addEventListener('click', () => showSlide(slideIndex + 1))
-  slider.addEventListener('keydown', event => {
+  listen(previousButton, 'click', () => showSlide(slideIndex - 1))
+  listen(nextButton, 'click', () => showSlide(slideIndex + 1))
+  listen(slider, 'keydown', event => {
     if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return
     event.preventDefault()
     showSlide(slideIndex + (event.key === 'ArrowLeft' ? -1 : 1))
@@ -219,5 +201,25 @@ if (!reduceMotion && 'IntersectionObserver' in window) {
     })
   }, { threshold: 0 })
 
+  observers.push(observer)
   document.querySelectorAll('.reveal, .scene--layered, .scene--transition').forEach(element => observer.observe(element))
+}
+
+return () => {
+  controller.abort()
+  observers.forEach(observer => observer.disconnect())
+  frames.forEach(cancelAnimationFrame)
+  stickyScenes.forEach(scene => scene.style.removeProperty('--scene-sticky-top'))
+  document.querySelectorAll('.reveal, .hero-entrance').forEach(element => {
+    element.classList.remove('reveal', 'reveal-left', 'reveal-right', 'reveal-up', 'reveal-zoom', 'is-visible', 'hero-entrance')
+    element.style.removeProperty('--reveal-delay')
+  })
+  document.querySelectorAll('.detail-slider').forEach(slider => {
+    slider.classList.remove('slider-ready')
+    slider.removeAttribute('aria-roledescription')
+  })
+  document.querySelectorAll('.scene--layered, .scene--transition').forEach(element => element.classList.remove('is-visible'))
+  header?.classList.remove('is-scrolled', 'detail-nav-dark', 'detail-nav-yellow')
+  navAnchors.forEach(anchor => anchor.removeAttribute('aria-current'))
+}
 }
