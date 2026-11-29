@@ -1477,7 +1477,7 @@ main#main {
 }
 
 .project-case-meta dd { margin: 0; color: var(--detail-heading); font-size: 14px; line-height: 1.5; }
-.project-case .project-illustration-note { margin: -12px 0 0; color: var(--detail-muted); font-size: 11px; line-height: 1.5; }
+.project-case .project-illustration-note { margin: 16px 0 0; color: var(--detail-muted); font-size: 11px; line-height: 1.5; }
 .detail-theme--dark .project-case .project-illustration-note { color: var(--detail-text); }
 .project-case-links { display: flex; flex-wrap: wrap; gap: 18px 28px; }
 

@@ -27,7 +27,7 @@ export default function Page({ storyVisual }) {
             </div>
 
             <div className="detail-breadcrumb">
-              <a href="./index.html">Back to Experience overview</a>
+              <a href="../index.html#experience">Back to Experience</a>
             </div>
           </div>
           {storyVisual}

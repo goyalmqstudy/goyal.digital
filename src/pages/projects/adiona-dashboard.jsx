@@ -1,4 +1,5 @@
 import DetailSection from '../../components/DetailSection.jsx'
+import AdionaVideo from '../../components/AdionaVideo.jsx'
 
 export default function Page({ storyVisual }) {
   return (
@@ -31,13 +32,23 @@ export default function Page({ storyVisual }) {
             </div>
 
             <div className="detail-breadcrumb">
-              <a href="./index.html">Back to Projects overview</a>
+              <a href="../index.html#projects">Back to Projects</a>
             </div>
           </div>
           {storyVisual}
         </div>
       </section>
 
+
+      <section className="detail-content detail-theme--white" data-detail-nav="light">
+        <div className="container">
+          <DetailSection className="detail-section">
+            <h2>Dashboard <span className="detail-heading-accent">in action</span></h2>
+            <p className="detail-section-intro">See the routing optimisation dashboard and its scenario comparisons in action.</p>
+            <AdionaVideo />
+          </DetailSection>
+        </div>
+      </section>
 
       <section className="detail-content detail-theme--ivory" data-detail-nav="light">
         <div className="container">

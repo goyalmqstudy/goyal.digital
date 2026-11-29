@@ -10,8 +10,6 @@ import AdionaExperience from './pages/experience/adiona.jsx'
 import MacquarieResearch from './pages/experience/macquarie-research.jsx'
 import Sap from './pages/experience/sap-tech-solutions.jsx'
 import Vihu from './pages/experience/vihu-ai.jsx'
-import ExperienceIndex from './pages/experience/index.jsx'
-import ProjectsIndex from './pages/projects/index.jsx'
 
 const pages = {
   'index.html': Home,
@@ -23,8 +21,6 @@ const pages = {
   'experience/macquarie-research.html': MacquarieResearch,
   'experience/sap-tech-solutions.html': Sap,
   'experience/vihu-ai.html': Vihu,
-  'experience/index.html': ExperienceIndex,
-  'projects/index.html': ProjectsIndex,
 }
 
 const detailStoryVisuals = {
@@ -91,14 +87,6 @@ const detailStoryVisuals = {
     imageAlt: 'A diagram showing learning fundamentals, applying methods, and evaluating results',
     steps: ['Learn', 'Apply', 'Evaluate'],
   },
-  'projects/index.html': {
-    label: 'PROJECTS / SELECTED WORK',
-    title: 'Intent to evidence.',
-    caption: 'Product work, research, and team delivery.',
-    diagramTitle: 'Understand the need. Make the next step clearer.',
-    imageAlt: 'A conceptual diagram showing project work moving from understanding a need to building and evaluating a solution',
-    steps: ['Understand', 'Build', 'Evaluate'],
-  },
 }
 
 function DetailStoryVisual({ page }) {
@@ -138,7 +126,7 @@ function DetailStoryVisual({ page }) {
   )
 }
 
-function Header({ home, page }) {
+function Header({ home }) {
   const prefix = home ? '' : '../index.html'
   const [open, setOpen] = useState(false)
   const button = useRef(null)
@@ -182,22 +170,12 @@ function Header({ home, page }) {
         </button>
         <div className={`nav-links${open ? ' open' : ''}`} id="nav-links" onClick={closeMenu}>
           {['Home', 'About', 'Expertise', 'Experience', 'Projects', 'Education', 'Contact'].map(label => {
-            const href = label === 'Experience'
-              ? home ? 'experience/index.html' : page.startsWith('experience/') ? './index.html' : '../experience/index.html'
-              : label === 'Projects'
-                ? home ? 'projects/index.html' : page.startsWith('projects/') ? './index.html' : '../projects/index.html'
-                : `${prefix}#${label.toLowerCase()}`
+            const href = `${prefix}#${label.toLowerCase()}`
             return (
               <a
                 key={label}
                 className={label === 'Contact' ? 'nav-contact' : undefined}
                 href={href}
-                aria-current={
-                  (page.startsWith('experience/') && label === 'Experience')
-                  || (page.startsWith('projects/') && label === 'Projects')
-                    ? 'page'
-                    : undefined
-                }
               >{label}</a>
             )
           }
@@ -222,7 +200,7 @@ function getDocumentTop(element) {
   return top
 }
 
-function StoryProgress({ home, landing }) {
+function StoryProgress({ home }) {
   const [chapters, setChapters] = useState([])
   const [activeIndex, setActiveIndex] = useState(0)
   const nav = useRef(null)
@@ -231,9 +209,7 @@ function StoryProgress({ home, landing }) {
   useEffect(() => {
     const selector = home
       ? 'main > .scene[id]'
-      : landing
-        ? 'main > section[id]'
-        : 'main > .detail-hero, main > .detail-content, main > .detail-related'
+      : 'main > .detail-hero, main > .detail-content, main > .detail-related'
     const elements = [...document.querySelectorAll(selector)]
     const nextChapters = elements.map((element, index) => {
       if (!element.id) element.id = `story-chapter-${index + 1}`
@@ -286,7 +262,7 @@ function StoryProgress({ home, landing }) {
       if (frame) cancelAnimationFrame(frame)
       chapterElements.current = []
     }
-  }, [home, landing])
+  }, [home])
 
   function moveChapter(direction) {
     const next = activeIndex + direction
@@ -347,12 +323,11 @@ export default function App({ page }) {
   const Page = pages[page]
   if (!Page) throw new Error(`Unknown page: ${page}`)
   const home = page === 'index.html'
-  const landing = page === 'experience/index.html' || page === 'projects/index.html'
   return (
     <>
       <a className="skip-link" href="#main">Skip to content</a>
-      <Header home={home} page={page} />
-      <StoryProgress home={home} landing={landing} />
+      <Header home={home} />
+      <StoryProgress home={home} />
       <Page storyVisual={home ? null : <DetailStoryVisual page={page} />} />
       <footer data-detail-nav="dark">
         <div className="container">
@@ -370,8 +345,6 @@ export function pageFromPath(pathname) {
     .filter(page => normalizedPath.endsWith('/' + page))
     .sort((left, right) => right.length - left.length)[0]
   return matchedPage
-    || (normalizedPath.endsWith('/experience') ? 'experience/index.html' : null)
-    || (normalizedPath.endsWith('/projects') ? 'projects/index.html' : null)
     || (pathname.endsWith('/') ? 'index.html' : null)
 }
 

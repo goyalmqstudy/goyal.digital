@@ -1,4 +1,5 @@
 import DetailSection from '../../components/DetailSection.jsx'
+import AdionaVideo from '../../components/AdionaVideo.jsx'
 
 export default function Page({ storyVisual }) {
   return (
@@ -27,7 +28,7 @@ export default function Page({ storyVisual }) {
             </div>
 
             <div className="detail-breadcrumb">
-              <a href="./index.html">Back to Experience overview</a>
+              <a href="../index.html#experience">Back to Experience</a>
             </div>
           </div>
           {storyVisual}
@@ -109,14 +110,9 @@ export default function Page({ storyVisual }) {
       <section className="detail-content detail-theme--white" data-detail-nav="light">
         <div className="container">
           <DetailSection className="detail-section">
-            <h2>From <span className="detail-heading-accent">scenario</span> to comparison</h2>
-            <p className="detail-section-intro">A simplified workflow for exploring transport-routing results, without exposing operational dashboard data.</p>
-            <ol className="experience-role-flow experience-role-flow--wide" aria-label="Routing analysis workflow illustration">
-              <li><span>01</span><strong>Select</strong><small>Choose the scenarios to review.</small></li>
-              <li><span>02</span><strong>Compare</strong><small>Inspect distance and emissions metrics.</small></li>
-              <li><span>03</span><strong>Review</strong><small>Explore route details and export results.</small></li>
-            </ol>
-            <p className="experience-illustration-note">Workflow illustration based on the described features; not a screenshot of the product.</p>
+            <h2>Dashboard <span className="detail-heading-accent">in action</span></h2>
+            <p className="detail-section-intro">A demonstration of the routing optimisation dashboard and its scenario comparisons.</p>
+            <AdionaVideo />
           </DetailSection>
         </div>
       </section>
