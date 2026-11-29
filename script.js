@@ -82,9 +82,11 @@ function updateStickyOffsets() {
   scheduleHeader()
 }
 
-if (stickyScenes.length && 'ResizeObserver' in window) {
-  const resizeObserver = new ResizeObserver(updateStickyOffsets)
-  stickyScenes.forEach(scene => resizeObserver.observe(scene))
+if (stickyScenes.length) {
+  if ('ResizeObserver' in window) {
+    const resizeObserver = new ResizeObserver(updateStickyOffsets)
+    stickyScenes.forEach(scene => resizeObserver.observe(scene))
+  }
   window.addEventListener('resize', updateStickyOffsets)
   updateStickyOffsets()
 }
