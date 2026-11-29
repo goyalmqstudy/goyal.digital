@@ -95,10 +95,13 @@ document.querySelectorAll('.detail-slider').forEach(slider => {
   function updateSlideIndex() {
     scrollScheduled = false
     const viewportLeft = viewport.getBoundingClientRect().left
+    const scrollRange = viewport.scrollWidth - viewport.clientWidth
+    const progress = scrollRange > 0 ? Math.min(1, Math.max(0, viewport.scrollLeft / scrollRange)) : 0
     slideIndex = slides.reduce((closest, slide, index) =>
       Math.abs(slide.getBoundingClientRect().left - viewportLeft) <
       Math.abs(slides[closest].getBoundingClientRect().left - viewportLeft) ? index : closest, 0)
     status.textContent = `${slideIndex + 1} / ${slides.length}`
+    slider.style.setProperty('--slider-progress', String((1 + progress * (slides.length - 1)) / slides.length))
   }
 
   function showSlide(index) {
@@ -216,6 +219,7 @@ return () => {
   })
   document.querySelectorAll('.detail-slider').forEach(slider => {
     slider.classList.remove('slider-ready')
+    slider.style.removeProperty('--slider-progress')
     slider.removeAttribute('aria-roledescription')
   })
   document.querySelectorAll('.scene--layered, .scene--transition').forEach(element => element.classList.remove('is-visible'))

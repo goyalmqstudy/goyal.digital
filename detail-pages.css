@@ -412,6 +412,10 @@
   margin: 0;
 }
 
+.detail-related-hint {
+  display: none;
+}
+
 /* Visual Content */
 .detail-visual {
   margin: 24px 0 12px;
@@ -470,9 +474,35 @@
 
   .detail-tech-grid,
   .detail-features,
-  .detail-challenges,
-  .detail-related-grid {
+  .detail-challenges {
     grid-template-columns: 1fr;
+  }
+
+  .detail-related-title {
+    margin-bottom: 16px;
+  }
+
+  .detail-related-hint {
+    display: block;
+    margin: 0 0 24px;
+    color: var(--grey);
+    font-size: 13px;
+  }
+
+  .detail-related-grid {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 85%;
+    gap: 18px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    padding: 4px 4px 18px;
+  }
+
+  .detail-related-card {
+    min-width: 0;
+    scroll-snap-align: start;
   }
 
   .detail-meta {
@@ -610,6 +640,27 @@
   color: var(--grey);
   font-size: 13px;
   text-align: center;
+}
+
+.detail-slider-progress {
+  display: none;
+}
+
+.slider-ready .detail-slider-progress {
+  display: block;
+  width: min(160px, 100%);
+  height: 3px;
+  margin: 16px auto 0;
+  background: var(--border);
+}
+
+.detail-slider-progress span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--yellow);
+  transform: scaleX(var(--slider-progress, .25));
+  transform-origin: left center;
 }
 
 .detail-image-figure:not(.detail-slide) figcaption {

@@ -104,6 +104,7 @@ export default function Page() {
                 <p className="detail-slider-status" aria-live="polite">1 / 4</p>
                 <button className="detail-slider-button detail-slider-next" type="button" aria-label="Next screenshot">→</button>
               </div>
+              <div className="detail-slider-progress" aria-hidden="true"><span></span></div>
             </div>
           </article>
         </div>
@@ -202,7 +203,8 @@ export default function Page() {
       <section className="detail-related">
         <div className="container">
           <h2 className="detail-related-title">More Work</h2>
-          <div className="detail-related-grid">
+          <p className="detail-related-hint">Scroll to explore <span aria-hidden="true">→</span></p>
+          <div className="detail-related-grid" role="region" aria-label="More work" tabIndex="0">
             <a href="./histopathology.html" className="detail-related-card">
               <div className="detail-related-label">Research Project</div>
               <h3>Colorectal Histopathology Classification</h3>
