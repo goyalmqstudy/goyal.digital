@@ -569,6 +569,12 @@ a, button, video { scroll-margin-block: calc(var(--header-height) + 8px) 12px; }
 .reveal-up { --reveal-y: 32px; }
 .reveal-zoom { --reveal-scale: .96; }
 
+/* Keep the project copy inside the viewport throughout its entrance. */
+@media (max-width: 1240px) {
+  .project-info.reveal-left { --reveal-x: -18px; }
+  .project-info.reveal-right { --reveal-x: 18px; }
+}
+
 .scene--experience.scene--transition,
 .scene--projects.scene--transition {
   border-radius: 24px 24px 0 0;
@@ -608,6 +614,8 @@ a, button, video { scroll-margin-block: calc(var(--header-height) + 8px) 12px; }
 
   .reveal-left { --reveal-x: -20px; }
   .reveal-right { --reveal-x: 20px; }
+  .project-info.reveal-left { --reveal-x: -12px; }
+  .project-info.reveal-right { --reveal-x: 12px; }
   .reveal-up { --reveal-y: 16px; }
   .reveal-zoom { --reveal-scale: .98; }
 }
