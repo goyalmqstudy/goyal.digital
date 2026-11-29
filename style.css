@@ -569,6 +569,7 @@ a, button, video { scroll-margin-block: calc(var(--header-height) + 8px) 12px; }
 .reveal-up { --reveal-y: 32px; }
 .reveal-zoom { --reveal-scale: .96; }
 
+
 /* Keep the project copy inside the viewport throughout its entrance. */
 @media (max-width: 1240px) {
   .project-info.reveal-left { --reveal-x: -18px; }
