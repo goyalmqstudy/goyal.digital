@@ -68,8 +68,8 @@ This checklist records verified work for the sequential redesign. A phase is mar
 
 ## Phase 9 — Production Deployment
 
-- **Status:** In Progress
-- **Work completed:** Ran the repository's `npm run build:deploy` workflow and synchronized the production output into the repository root. Verified the synchronized root with a local static server, including direct route loads, reloads, responsive layouts, internal targets, and excluded media paths.
+- **Status:** Completed
+- **Work completed:** Ran the repository's `npm run build:deploy` workflow and synchronized the production output into the repository root. Committed and pushed the verified changes to `main`. Checked the live site after deployment propagation.
 - **Files modified:** Deployment output in `index.html`, `projects/*.html`, `experience/*.html`, and current hashed files under `assets/`; source media exclusions are recorded in Phase 8.
-- **Testing results:** The production build emitted all 11 static entries. The synchronized root returned HTTP 200 for all 13 homepage, overview, and detail routes; browser checks passed reloads and found no overflow at 320, 768, or 1440px, page/console errors, failed route assets, or broken internal targets. Removed StudyMatch/Adiona media paths return HTTP 404 from the static root.
-- **Outstanding issues:** Commit and push the verified changes, then check live goyal.digital routes and hosting behavior.
+- **Testing results:** The production build emitted all 11 static entries. The synchronized root and live goyal.digital returned HTTP 200 for all 13 homepage, overview, and detail routes; browser checks passed reloads and found no overflow at 320, 768, or 1440px, page/console errors, failed route assets, or broken internal targets. Removed StudyMatch/Adiona media paths return HTTP 404 from both the static root and live site.
+- **Outstanding issues:** None known. The live-site checks were performed after Hostinger propagated the pushed update.
