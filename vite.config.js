@@ -14,11 +14,15 @@ const pages = [
 ]
 
 export default defineConfig({
+  root: 'site',
+  publicDir: resolve('public'),
   base: './',
   esbuild: { jsx: 'automatic' },
   build: {
+    outDir: resolve('dist'),
+    emptyOutDir: true,
     rollupOptions: {
-      input: Object.fromEntries(pages.map(page => [page.replace('.html', ''), resolve(page)])),
+      input: Object.fromEntries(pages.map(page => [page.replace('.html', ''), resolve('site', page)])),
     },
   },
 })
