@@ -287,9 +287,11 @@ h2 { margin: 0; font-size: clamp(42px, 5.5vw, 62px); line-height: 1.03; letter-s
 
 .project-list { display: flex; flex-direction: column; gap: 64px; margin-top: 48px; }
 .project-feature { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 48px; align-items: center; }
+.project-feature .project-visual { grid-column: 1; grid-row: 1; }
+.project-feature .project-info { grid-column: 2; grid-row: 1; }
 .project-reversed { grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr); }
-.project-reversed .project-visual { order: 2; }
-.project-reversed .project-info { order: 1; }
+.project-reversed .project-visual { grid-column: 2; }
+.project-reversed .project-info { grid-column: 1; }
 .project-visual { aspect-ratio: 16/11; border-radius: 16px; overflow: hidden; }
 .project-info { min-width: 0; max-width: 360px; overflow-wrap: anywhere; }
 .project-category { margin: 0 0 14px; }
@@ -536,8 +538,7 @@ a, button, video { scroll-margin-block: calc(var(--header-height) + 8px) 12px; }
 
   .project-list { gap: 48px; margin-top: 32px; }
   .project-feature, .project-reversed { grid-template-columns: minmax(0, 1fr); gap: 24px; }
-  .project-reversed .project-visual { order: 1; }
-  .project-reversed .project-info { order: 2; }
+  .project-feature .project-visual, .project-feature .project-info { grid-column: 1; grid-row: auto; }
   .project-info { max-width: 520px; }
   .project-visual { border-radius: 12px; min-width: 0; }
   .project-visual > div { min-width: 0; }
