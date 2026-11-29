@@ -9,7 +9,7 @@ const storySelectors = [
   '.education-list article',
   '.contact-inner',
   '.detail-hero-content',
-  '.detail-section',
+  '.detail-content:not(.detail-content--actions) .detail-section',
   '.detail-related-card',
 ].join(', ')
 
